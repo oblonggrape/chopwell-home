@@ -204,3 +204,18 @@ body:has(.landing) .sl-markdown-content { all:unset; display:block; }
  .demo-embedded .demo-intro h2{font-size:23px;}
  .demo-embedded .demo-intro p br{display:none;}
 }
+
+/* One short closing invitation. */
+.follow-section { background:var(--green); color:white; }
+.follow-bar { display:flex; align-items:center; justify-content:space-between; gap:24px; padding-top:32px; padding-bottom:32px; }
+.follow-bar h2 { font-size:32px; line-height:1.15; letter-spacing:-1px; }
+.follow-links { display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+.follow-links .button { gap:24px; }
+.button-outline { color:white; border:1px solid #ffffffb3; background:transparent; }
+.button-outline:hover { background:#ffffff14; }
+@media(max-width:700px){
+ .follow-bar { align-items:start; flex-direction:column; gap:20px; padding-top:28px; padding-bottom:28px; }
+ .follow-bar h2 { font-size:28px; }
+ .follow-links { width:100%; }
+ .follow-links .button { flex:1 1 230px; }
+}
