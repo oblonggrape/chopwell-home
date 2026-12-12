@@ -1,0 +1,92 @@
+---
+const tracks = [
+  { name: 'Kick', color: 'sun', hits: [0, 6, 8, 14] },
+  { name: 'Snare', color: 'flower', hits: [4, 12] },
+  { name: 'Hi-hat', color: 'purple', hits: [0, 2, 4, 6, 8, 10, 12, 14] },
+];
+---
+<section class="demo-section section-wrap" id="beat-demo" aria-labelledby="demo-heading">
+  <div class="section-label"><span>BROWSER DEMO</span><span>90 BPM / 16 STEPS</span></div>
+  <div class="demo-intro"><h2 id="demo-heading">Try a pattern.</h2><p>A small browser demo inspired by Chopwell.<br/>Press play and tap the steps to change the beat.</p></div>
+    <div class="beat-machine" aria-label="Interactive browser beat demo">
+      <div class="machine-top"><div class="machine-title"><span class="tiny-wave" aria-hidden="true">▂▆█▃▇▂</span><strong>Drum sequencer</strong><span class="session-tag">DEMO SESSION / 001</span></div><div class="tempo"><span>90 BPM</span><span>4/4</span><span>16 STEPS</span></div></div>
+      <div class="sequencer">
+        <div class="step-ruler" aria-hidden="true"><span></span>{Array.from({length:16},(_,i)=><span>{i%4===0 ? String(i/4+1).padStart(2,'0') : '·'}</span>)}</div>
+        {tracks.map((track,index)=><div class={`sequence-row ${track.color}`}><div class="track-name"><span class="track-number">0{index+1}</span>{track.name}<span class="track-light" aria-hidden="true"></span></div>{Array.from({length:16},(_,step)=><button type="button" class:list={['step',{active:track.hits.includes(step)}]} data-track={index} data-step={step} aria-label={`${track.name}, step ${step+1}`} aria-pressed={track.hits.includes(step)}><span aria-hidden="true"></span></button>)}</div>)}
+      </div>
+      <div class="machine-bottom"><div class="transport"><button type="button" id="beat-play" aria-pressed="false"><span id="play-icon" aria-hidden="true">▶</span><span id="play-label">Play beat</span></button><span class="demo-hint" id="demo-status" aria-live="polite">Tap a step to add or remove a hit.</span></div><span class="machine-note">A browser sketch, inspired by Chopwell <span aria-hidden="true">↗</span></span></div>
+    </div>
+</section>
+<script>
+  const steps = Array.from(document.querySelectorAll<HTMLButtonElement>('.step'));
+  const play = document.querySelector<HTMLButtonElement>('#beat-play');
+  const label = document.querySelector('#play-label');
+  const icon = document.querySelector('#play-icon');
+  const status = document.querySelector('#demo-status');
+  let audio: AudioContext | undefined;
+  let timer: ReturnType<typeof setInterval> | undefined;
+  let current = 0;
+  let nextTime = 0;
+  let running = false;
+  let pendingStart = false;
+  let frame = 0;
+  let flashes: {step: number; time: number}[] = [];
+  const pattern = steps.map(el => el.getAttribute('aria-pressed') === 'true');
+  steps.forEach((el,i) => el.addEventListener('click', () => { pattern[i] = !pattern[i]; el.classList.toggle('active',pattern[i]); el.setAttribute('aria-pressed',String(pattern[i])); }));
+  function hit(track: number, time: number) {
+    if (!audio) return;
+    const ctx = audio;
+    const gain = ctx.createGain();
+    gain.connect(ctx.destination);
+    if (track === 0) {
+      const osc = ctx.createOscillator(); osc.frequency.setValueAtTime(135,time); osc.frequency.exponentialRampToValueAtTime(42,time+.15);
+      gain.gain.setValueAtTime(.3,time); gain.gain.exponentialRampToValueAtTime(.001,time+.24);
+      osc.connect(gain); osc.start(time); osc.stop(time+.25);
+    } else {
+      const duration = track === 1 ? .16 : .045;
+      const buffer = ctx.createBuffer(1,Math.ceil(ctx.sampleRate*duration),ctx.sampleRate);
+      const data = buffer.getChannelData(0); for(let i=0;i<data.length;i++) data[i]=Math.random()*2-1;
+      const noise=ctx.createBufferSource(); noise.buffer=buffer;
+      const filter=ctx.createBiquadFilter(); filter.type='highpass'; filter.frequency.value=track===1?1400:7500;
+      gain.gain.setValueAtTime(track===1?.13:.065,time); gain.gain.exponentialRampToValueAtTime(.001,time+duration);
+      noise.connect(filter); filter.connect(gain); noise.start(time); noise.stop(time+duration);
+    }
+  }
+  function schedule() {
+    if(!audio || !running) return;
+    while(nextTime < audio.currentTime+.1) {
+      for(let track=0;track<3;track++) if(pattern[track*16+current]) hit(track,nextTime);
+      flashes.push({step:current,time:nextTime}); current=(current+1)%16; nextTime+=60/90/4;
+    }
+  }
+  function draw() {
+    if(!running || !audio) return;
+    while(flashes.length && flashes[0].time<=audio.currentTime) {
+      const beat=flashes.shift()!; steps.forEach(el=>el.classList.toggle('is-playing',Number(el.dataset.step)===beat.step));
+    }
+    frame=requestAnimationFrame(draw);
+  }
+  function stop() {
+    running=false; if(timer) clearInterval(timer); cancelAnimationFrame(frame); flashes=[]; current=0;
+    steps.forEach(el=>el.classList.remove('is-playing')); play?.setAttribute('aria-pressed','false');
+    if(label) label.textContent='Play beat'; if(icon) icon.textContent='▶';
+    if(status) status.textContent='Tap a step to add or remove a hit.';
+    void audio?.suspend();
+  }
+  play?.addEventListener('click',async()=>{
+    if(pendingStart) return;
+    if(running) {stop();return;}
+    pendingStart=true;
+    try {
+      audio ??= new AudioContext(); await audio.resume();
+      if(document.hidden) {stop();return;}
+      running=true; nextTime=audio.currentTime+.05; schedule(); timer=setInterval(schedule,25); draw();
+      play.setAttribute('aria-pressed','true'); if(label) label.textContent='Stop the beat'; if(icon) icon.textContent='■';
+      if(status) status.textContent='Playing. Tap a step to change the pattern.';
+    } catch {
+      stop(); if(status) status.textContent='Audio couldn’t start in this browser. You can still edit the steps.';
+    } finally {pendingStart=false;}
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) stop();});
+  window.addEventListener('pagehide',stop);
+</script>

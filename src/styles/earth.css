@@ -146,41 +146,49 @@ body:has(.landing) .sl-markdown-content { all:unset; display:block; }
   .screenshot-phone figcaption span { font-size:11px; }
 }
 
-/* Instrument names, sound design, and patch compatibility. */
+/* Compact reference tables below the product presentation. */
 .instruments-section { border-top:1px solid var(--sl-color-hairline); }
-.instruments-intro { display:grid; grid-template-columns:1.2fr 1fr; gap:10%; align-items:start; margin-bottom:38px; }
-.instruments-intro>p { color:#526052; font-size:15px; line-height:1.85; }
-.instrument-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
-.instrument-card { border-top:4px solid var(--instrument-color); padding:20px 0 8px; min-width:0; }
-.landing .instrument-type { display:flex; gap:7px; align-items:center; font-size:9px; letter-spacing:1.3px; font-weight:700; margin-bottom:12px; }
-.instrument-type span { width:7px; height:7px; border-radius:50%; background:var(--instrument-color); }
-.landing .instrument-inspiration { margin-top:14px; font-size:14px; font-weight:600; line-height:1.7; }
-.landing .instrument-detail { margin-top:10px; color:#526052; font-size:13px; line-height:1.85; }
-.patch-panel { display:grid; grid-template-columns:1fr 1.5fr; gap:40px; margin-top:38px; padding:30px; background:#e7e8da; border:1px solid #cbd0bd; border-radius:8px; }
-.patch-intro .eyebrow { color:#675348; margin-bottom:12px; }
-.patch-intro>p:last-child { margin-top:18px; font-size:14px; line-height:1.8; }
-.patch-intro code { font-size:.95em; }
-.patch-details p { font-size:13px; line-height:1.85; }
-.patch-details p+p { margin-top:12px; }
-.patch-details .patch-limits { color:#526052; font-size:12px; }
-.landing .instrument-progress { margin-top:24px; color:#526052; font-size:12px; line-height:1.85; max-width:900px; }
-@media(max-width:900px){.instrument-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.toolset-heading { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:28px; }
+.toolset-heading>p { color:#526052; font-size:13px; line-height:1.8; max-width:360px; }
+.spec-table-scroll { overflow-x:auto; border:1px solid #cbd0bd; border-radius:8px; background:var(--paper); }
+.spec-table-scroll:focus-visible { outline:3px solid var(--green); outline-offset:4px; }
+.spec-table { width:100%; border-collapse:collapse; text-align:left; font-size:13px; line-height:1.65; }
+.spec-table caption { text-align:left; padding:13px 16px; font:600 20px/1.4 'Space Grotesk',sans-serif; color:var(--ink); background:#e7e8da; }
+.spec-table thead { background:var(--green); color:white; }
+.spec-table th,.spec-table td { padding:12px 16px; vertical-align:top; }
+.spec-table thead th { font-size:10px; text-transform:uppercase; letter-spacing:1px; font-weight:600; }
+.spec-table tbody tr+tr { border-top:1px solid #d6d8cd; }
+.spec-table tbody tr:nth-child(even) { background:#eeeee3; }
+.spec-table tbody th { color:var(--ink); font-weight:600; }
+.spec-table tbody td { color:#48584a; }
+.instrument-table { min-width:600px; }
+.instrument-table tbody th { width:21%; }
+.instrument-table tbody td:nth-child(2) { width:26%; }
+.spec-model { display:flex; align-items:center; gap:8px; white-space:nowrap; }
+.spec-model i { width:7px; height:7px; flex-shrink:0; border-radius:50%; }
+.spec-kind { display:block; color:#627264; font-size:10px; font-weight:400; margin:3px 0 0 15px; }
+.midi-specs { margin-top:22px; }
+.midi-table tbody th { width:21%; }
+.compatibility-details { margin-top:22px; border:1px solid #cbd0bd; border-radius:8px; }
+.compatibility-details summary { cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:20px; padding:16px; font-size:13px; font-weight:700; list-style:none; }
+.compatibility-details summary::-webkit-details-marker { display:none; }
+.compatibility-details summary>span { color:var(--green); font-size:22px; line-height:1; }
+.compatibility-details[open] summary>span { transform:rotate(45deg); }
+.compatibility-details summary:focus-visible { outline:3px solid var(--green); outline-offset:3px; }
+.compatibility-copy { padding:0 16px 16px; max-width:1000px; }
+.compatibility-copy p { color:#526052; font-size:12px; line-height:1.85; }
+.compatibility-copy p+p { margin-top:12px; }
+.landing .instrument-progress { margin-top:18px; color:#526052; font-size:12px; line-height:1.85; }
+.demo-section { border-top:1px solid var(--sl-color-hairline); padding-top:45px; }
+.demo-intro { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:28px; }
+.demo-intro p { color:#526052; font-size:13px; line-height:1.8; }
+.demo-section .beat-machine { border-color:#24322960; box-shadow:0 5px 0 #24322920; }
 @media(max-width:700px){
  .instruments-section .section-label{gap:18px;align-items:start;line-height:1.6;}
  .instruments-section .section-label>span:last-child{text-align:right;}
- .instruments-intro,.patch-panel{grid-template-columns:1fr;gap:22px;}
- .instruments-intro{margin-bottom:28px;}
- .instrument-grid{grid-template-columns:1fr;gap:20px;}
- .patch-panel{padding:22px;margin-top:28px;}
+ .toolset-heading,.demo-intro{flex-direction:column;align-items:start;gap:16px;}
+ .toolset-heading h2{font-size:36px;}
+ .spec-table th,.spec-table td{padding:10px 12px;font-size:12px;}
+ .midi-table tbody th{width:30%;}
+ .demo-section{padding-top:35px;}
 }
-
-.midi-panel { display:grid; grid-template-columns:1fr 2fr; gap:40px; margin-top:40px; padding-top:30px; border-top:4px solid var(--green); }
-.midi-intro .eyebrow { color:#526052; margin-bottom:14px; font-size:10px; }
-.midi-intro>p:last-child { margin-top:18px; color:#526052; font-size:14px; line-height:1.85; }
-.midi-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 28px; }
-.midi-grid article { min-width:0; }
-.midi-grid h4 { margin:0 0 9px; color:var(--ink); font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:600; line-height:1.4; }
-.midi-grid p { color:#526052; font-size:13px; line-height:1.85; }
-.midi-limits { border-left:3px solid var(--soil); padding-left:14px; }
-@media(max-width:900px){.midi-panel{grid-template-columns:1fr;gap:26px;}}
-@media(max-width:700px){.midi-grid{grid-template-columns:1fr;gap:22px;}.midi-panel{margin-top:28px;}}

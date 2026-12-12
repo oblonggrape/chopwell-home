@@ -2,11 +2,8 @@
 import { site, withBase } from '../site';
 import AppGallery from './AppGallery.astro';
 import Instruments from './Instruments.astro';
-const tracks = [
-  { name: 'Kick', color: 'sun', hits: [0, 6, 8, 14] },
-  { name: 'Snare', color: 'flower', hits: [4, 12] },
-  { name: 'Hi-hat', color: 'purple', hits: [0, 2, 4, 6, 8, 10, 12, 14] },
-];
+import BeatDemo from './BeatDemo.astro';
+
 ---
 <div class="landing">
   <section class="hero-section" aria-labelledby="_top">
@@ -15,98 +12,18 @@ const tracks = [
       <div><div class="hero-brand"><img src={withBase('images/app-icon.png')} alt="Chopwell app icon" width="96" height="96" /><p class="eyebrow">CHOPWELL</p></div><h1 id="_top">Chop samples.<br/><em>Make beats.</em></h1></div>
       <div class="hero-intro"><p>Keep it stupid simple, stupid.</p><p class="hero-detail">A native music-making app for Mac, iPhone, and iPad.<br/>Currently being tested through TestFlight.</p><a class="button button-yellow" href={site.testflightUrl || '#the-app'}>{site.testflightUrl ? 'Try the TestFlight beta' : 'Meet Chopwell'} <span aria-hidden="true">{site.testflightUrl ? '↗' : '↓'}</span></a>{site.youtubeUrl && <a class="hero-youtube" href={site.youtubeUrl} target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>}</div>
     </div>
-    <div class="beat-machine" aria-label="Interactive browser beat demo">
-      <div class="machine-top"><div class="machine-title"><span class="tiny-wave" aria-hidden="true">▂▆█▃▇▂</span><strong>Drum sequencer</strong><span class="session-tag">DEMO SESSION / 001</span></div><div class="tempo"><span>90 BPM</span><span>4/4</span><span>16 STEPS</span></div></div>
-      <div class="sequencer">
-        <div class="step-ruler" aria-hidden="true"><span></span>{Array.from({length:16},(_,i)=><span>{i%4===0 ? String(i/4+1).padStart(2,'0') : '·'}</span>)}</div>
-        {tracks.map((track,index)=><div class={`sequence-row ${track.color}`}><div class="track-name"><span class="track-number">0{index+1}</span>{track.name}<span class="track-light" aria-hidden="true"></span></div>{Array.from({length:16},(_,step)=><button type="button" class:list={['step',{active:track.hits.includes(step)}]} data-track={index} data-step={step} aria-label={`${track.name}, step ${step+1}`} aria-pressed={track.hits.includes(step)}><span aria-hidden="true"></span></button>)}</div>)}
-      </div>
-      <div class="machine-bottom"><div class="transport"><button type="button" id="beat-play" aria-pressed="false"><span id="play-icon" aria-hidden="true">▶</span><span id="play-label">Play beat</span></button><span class="demo-hint" id="demo-status" aria-live="polite">Tap a step to add or remove a hit.</span></div><span class="machine-note">A browser sketch, inspired by Chopwell <span aria-hidden="true">↗</span></span></div>
-    </div>
     <div class="hero-bottomline"><span>SAMPLES / DRUMS / ARRANGEMENT</span><span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
   </section>
   <div class="color-strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <AppGallery />
   <section class="intro-section section-wrap" id="the-app" aria-labelledby="intro-heading">
     <div class="section-label"><span>01 / THE APP</span><span class="asterisk" aria-hidden="true">✳</span></div>
     <div class="intro-grid"><h2 id="intro-heading">Samples.<br/>Drums.<br/><span class="green-underline">Whole tracks.</span></h2><div><p class="large-copy">From imported audio<br/>to an arrangement.</p><p>Import samples, cut and repeat clips, add drum patterns, and arrange everything on a timeline. Mix your tracks and export the audio.</p><a class="text-link" href={withBase('getting-started/')}>Your first beat <span aria-hidden="true">↗</span></a></div></div>
     <div class="feature-grid"><article><span class="feature-symbol yellow" aria-hidden="true">✂</span><span class="feature-index">01</span><h3>Chop samples.</h3><p>Import audio, cut on or off the grid, trim clips, reverse them, and change their pitch.</p></article><article><span class="feature-symbol green" aria-hidden="true">▦</span><span class="feature-index">02</span><h3>Program drums.</h3><p>Sequence drum patterns on a step grid, then use them in your arrangement.</p></article><article><span class="feature-symbol purple" aria-hidden="true">≋</span><span class="feature-index">03</span><h3>Arrange and export.</h3><p>Move and repeat clips on the timeline, mix your tracks, and render your finished audio.</p></article></div>
   </section>
-  <Instruments />
-  <AppGallery />
   <section class="sound-section" aria-labelledby="sound-heading"><div class="section-wrap sound-grid"><div class="sound-copy"><p class="eyebrow">TRACK EFFECTS / EARTH MODE</p><h2 id="sound-heading">Shape<br/>the sound.</h2><p>Each track has EQ, filter, chorus, compression, and drive, with sends to shared reverb and delay.</p><p>Earth Mode</p><div class="palette" aria-label="Earth Mode colors"><span style="--swatch:#1976D2" title="Water blue"></span><span style="--swatch:#388E3C" title="Vegetation green"></span><span style="--swatch:#795548" title="Soil brown"></span><span style="--swatch:#FBC02D" title="Sunlight yellow"></span><span style="--swatch:#C62828" title="Flower red"></span><span style="--swatch:#7B1FA2" title="Wildflower purple"></span></div></div><figure class="fx-preview"><img src={withBase('images/track-fx.png')} alt="Chopwell’s Earth Mode track effects panel, showing an equalizer, effects chain, reverb, and delay controls" width="740" height="720" loading="lazy"/><figcaption>INSIDE CHOPWELL / TRACK FX / EARTH MODE</figcaption></figure></div></section>
   <section class="making-section section-wrap" id="in-the-making" aria-labelledby="making-heading"><div class="section-label"><span>02 / IN THE MAKING</span><span>INDEPENDENTLY BUILT</span></div><div class="making-grid"><h2 id="making-heading">Still building.<br/><em>Posting on YouTube.</em></h2><div><p class="large-copy">Follow Chopwell<br/>on YouTube.</p><p>Chopwell is an independent app in TestFlight. Development is ongoing, and the beta will change.</p><p>I’m posting Chopwell videos on YouTube. Watch the app in use and follow what I’m working on.</p>{site.creator && <p class="creator-credit">Built by {site.creator}.</p>}{site.youtubeUrl ? <a class="text-link" href={site.youtubeUrl} target="_blank" rel="noopener noreferrer">Follow along on YouTube <span aria-hidden="true">↗</span></a> : <p class="quiet-note">Found Chopwell on YouTube? You’re in the right place.</p>}</div></div></section>
   <section class="access-section" id="early-access" aria-labelledby="access-heading"><div class="section-wrap access-grid"><div><p class="eyebrow"><span class="status-dot"></span> CURRENTLY IN TESTFLIGHT</p><h2 id="access-heading">Chopwell.<br/>In TestFlight.</h2><p>A music-making app for Mac, iPhone, and iPad.<br/>Follow @chopwell for videos and updates.</p></div><div class="access-action"><img src={withBase('images/app-icon.png')} alt="Chopwell app icon" width="88" height="88" loading="lazy"/>{site.testflightUrl ? <a class="button button-yellow" href={site.testflightUrl} target="_blank" rel="noopener noreferrer">Try the TestFlight beta <span aria-hidden="true">↗</span></a> : <><span class="beta-label">TESTFLIGHT BETA</span><p>The app isn’t on the App Store yet.<br/>Follow the progress on YouTube.</p></>}{!site.testflightUrl && site.youtubeUrl && <a class="button button-yellow" style="margin-top:20px" href={site.youtubeUrl} target="_blank" rel="noopener noreferrer">Follow on YouTube <span aria-hidden="true">↗</span></a>}{site.contactEmail && <a class="access-contact" href={`mailto:${site.contactEmail}`}>Get in touch ↗</a>}</div></div></section>
+  <Instruments />
+  <BeatDemo />
 </div>
-<script>
-  const steps = Array.from(document.querySelectorAll<HTMLButtonElement>('.step'));
-  const play = document.querySelector<HTMLButtonElement>('#beat-play');
-  const label = document.querySelector('#play-label');
-  const icon = document.querySelector('#play-icon');
-  const status = document.querySelector('#demo-status');
-  let audio: AudioContext | undefined;
-  let timer: ReturnType<typeof setInterval> | undefined;
-  let current = 0;
-  let nextTime = 0;
-  let running = false;
-  let pendingStart = false;
-  let frame = 0;
-  let flashes: {step: number; time: number}[] = [];
-  const pattern = steps.map(el => el.getAttribute('aria-pressed') === 'true');
-  steps.forEach((el,i) => el.addEventListener('click', () => { pattern[i] = !pattern[i]; el.classList.toggle('active',pattern[i]); el.setAttribute('aria-pressed',String(pattern[i])); }));
-  function hit(track: number, time: number) {
-    if (!audio) return;
-    const ctx = audio;
-    const gain = ctx.createGain();
-    gain.connect(ctx.destination);
-    if (track === 0) {
-      const osc = ctx.createOscillator(); osc.frequency.setValueAtTime(135,time); osc.frequency.exponentialRampToValueAtTime(42,time+.15);
-      gain.gain.setValueAtTime(.3,time); gain.gain.exponentialRampToValueAtTime(.001,time+.24);
-      osc.connect(gain); osc.start(time); osc.stop(time+.25);
-    } else {
-      const duration = track === 1 ? .16 : .045;
-      const buffer = ctx.createBuffer(1,Math.ceil(ctx.sampleRate*duration),ctx.sampleRate);
-      const data = buffer.getChannelData(0); for(let i=0;i<data.length;i++) data[i]=Math.random()*2-1;
-      const noise=ctx.createBufferSource(); noise.buffer=buffer;
-      const filter=ctx.createBiquadFilter(); filter.type='highpass'; filter.frequency.value=track===1?1400:7500;
-      gain.gain.setValueAtTime(track===1?.13:.065,time); gain.gain.exponentialRampToValueAtTime(.001,time+duration);
-      noise.connect(filter); filter.connect(gain); noise.start(time); noise.stop(time+duration);
-    }
-  }
-  function schedule() {
-    if(!audio || !running) return;
-    while(nextTime < audio.currentTime+.1) {
-      for(let track=0;track<3;track++) if(pattern[track*16+current]) hit(track,nextTime);
-      flashes.push({step:current,time:nextTime}); current=(current+1)%16; nextTime+=60/90/4;
-    }
-  }
-  function draw() {
-    if(!running || !audio) return;
-    while(flashes.length && flashes[0].time<=audio.currentTime) {
-      const beat=flashes.shift()!; steps.forEach(el=>el.classList.toggle('is-playing',Number(el.dataset.step)===beat.step));
-    }
-    frame=requestAnimationFrame(draw);
-  }
-  function stop() {
-    running=false; if(timer) clearInterval(timer); cancelAnimationFrame(frame); flashes=[]; current=0;
-    steps.forEach(el=>el.classList.remove('is-playing')); play?.setAttribute('aria-pressed','false');
-    if(label) label.textContent='Play beat'; if(icon) icon.textContent='▶';
-    if(status) status.textContent='Tap a step to add or remove a hit.';
-    void audio?.suspend();
-  }
-  play?.addEventListener('click',async()=>{
-    if(pendingStart) return;
-    if(running) {stop();return;}
-    pendingStart=true;
-    try {
-      audio ??= new AudioContext(); await audio.resume();
-      if(document.hidden) {stop();return;}
-      running=true; nextTime=audio.currentTime+.05; schedule(); timer=setInterval(schedule,25); draw();
-      play.setAttribute('aria-pressed','true'); if(label) label.textContent='Stop the beat'; if(icon) icon.textContent='■';
-      if(status) status.textContent='Playing. Tap a step to change the pattern.';
-    } catch {
-      stop(); if(status) status.textContent='Audio couldn’t start in this browser. You can still edit the steps.';
-    } finally {pendingStart=false;}
-  });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden) stop();});
-  window.addEventListener('pagehide',stop);
-</script>
