@@ -1,0 +1,36 @@
+---
+const groups = [
+  { id: 'import', title: 'Import', heading: 'Source', rows: [
+    ['Audio files', 'WAV, AIFF, M4A, and MP3, plus other files the device’s native AVFoundation decoder can read. Codec support depends on the file and OS.'],
+    ['Bring sounds in', 'Import from Files or the sample browser; drag audio files into an open project on Mac. Sources are copied into the project. Long-file waveform analysis runs in the background.'],
+    ['Drum samples', 'Replace individual drum sounds with mono/stereo audio up to 10 seconds long. Drum sample voices are mono; stereo sources are downmixed. Trim and tune each sample.'],
+    ['File limits', 'Ableton .asd files contain analysis data, not audio—use the matching WAV/AIFF. MIDI file import is not currently supported.'],
+  ]},
+  { id: 'export', title: 'Export', heading: 'Output', rows: [
+    ['Mix WAV', 'Stereo WAV at 44.1 or 48 kHz: 16-bit PCM, 24-bit PCM, or 32-bit float. Default: 48 kHz / 24-bit.'],
+    ['Full track or loop', 'Render the whole arrangement or the active loop. Full renders include a bounded effects tail; loop renders keep the selected loop duration. Built-in instruments render to audio.'],
+    ['Track stems', 'Individual dry or processed WAV tracks in a ZIP. Processed exports include separate shared reverb/delay returns when used. Stem renders exclude the master processing chain.'],
+    ['Albums / selected tracks', 'Tagged AAC M4A, Apple Lossless M4A, or PCM WAV at 44.1/48 kHz. Lossless/WAV album options use 16/24-bit. ZIP packages include artwork, credits, and a playlist; optional WAV masters and lyrics.'],
+    ['Dither & headroom', 'Optional TPDF dither for 16-bit WAV, enabled by default. No dither added to 24-bit or float WAV. Float can retain above-full-scale values, but cannot repair earlier clipping.'],
+    ['Export limits', 'Standard WAV has an approximately 4 GB per-file limit. External MIDI gear must be recorded to an audio track before its sound can appear in exports.'],
+  ]},
+  { id: 'recording', title: 'Recording & technical specs', heading: 'Setting', rows: [
+    ['Audio input', 'Record the device’s microphone or available connected audio input. Optional backing playback and metronome. Audio clips are kept in the project for editing.'],
+    ['Recording files', 'WAV at 44.1 or 48 kHz, with 16- or 24-bit PCM. Default: 48 kHz / 24-bit / mono. Recording does not offer 32-bit float.'],
+    ['Channels', 'Mono or stereo microphone/input capture, limited by the available input channels. System capture retains its incoming layout; Mac system capture uses the selected default output’s stereo pair.'],
+    ['System audio', 'Record Mac system audio with the required permission; Chopwell playback and the microphone are excluded. iPhone/iPad app-audio capture is available only on supported builds running iOS/iPadOS 27 or later.'],
+    ['Loop takes', 'Keep one continuous recording across loop passes. Stop selects the latest complete pass; partial passes remain available. Switch takes with Undo/Redo support.'],
+    ['Capture & timing', 'Native Apple audio APIs with timestamp-based capture alignment. File-rate conversion does not change the hardware clock. Input/output route, device buffers, and hardware determine actual latency.'],
+    ['Length & recovery', 'Standard WAV size limits apply; maximum duration varies with rate, bit depth, and channel count. Interrupted-take recovery preserves usable audio when possible.'],
+  ]},
+];
+---
+<div class="audio-specs">
+  {groups.map(group => <div class="spec-table-scroll midi-specs" id={group.id} role="region" aria-label={`${group.title} table`} tabindex="0">
+    <table class="spec-table midi-table">
+      <caption>{group.title}</caption>
+      <thead><tr><th scope="col">{group.heading}</th><th scope="col">Capabilities / specifications</th></tr></thead>
+      <tbody>{group.rows.map(([feature, description]) => <tr><th scope="row">{feature}</th><td>{description}</td></tr>)}</tbody>
+    </table>
+  </div>)}
+</div>

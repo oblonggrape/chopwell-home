@@ -1,4 +1,5 @@
 ---
+import AudioSpecs from './AudioSpecs.astro';
 const instruments = [
   { name: 'CW7 FM', kind: 'Melodic FM', design: 'DX7-style, six operators', capabilities: '8 voices · 32 algorithms · editable operators/envelopes · factory and saved sounds · DX7/TX7 .syx import', color: 'var(--sun)' },
   { name: 'CW808', kind: 'Drum synth', design: '808-inspired', capabilities: '16 sounds · accent and per-voice controls · sample replacement · saved kits', color: 'var(--flower)' },
@@ -35,6 +36,7 @@ const midi = [
       <tbody>{midi.map(([feature, capabilities]) => <tr><th scope="row">{feature}</th><td>{capabilities}</td></tr>)}</tbody>
     </table>
   </div>
+  <AudioSpecs />
   <details class="compatibility-details">
     <summary>Patch formats & current limits <span aria-hidden="true">+</span></summary>
     <div class="compatibility-copy">

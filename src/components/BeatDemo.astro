@@ -1,12 +1,13 @@
 ---
+const { embedded = false } = Astro.props;
 const tracks = [
   { name: 'Kick', color: 'sun', hits: [0, 6, 8, 14] },
   { name: 'Snare', color: 'flower', hits: [4, 12] },
   { name: 'Hi-hat', color: 'purple', hits: [0, 2, 4, 6, 8, 10, 12, 14] },
 ];
 ---
-<section class="demo-section section-wrap" id="beat-demo" aria-labelledby="demo-heading">
-  <div class="section-label"><span>BROWSER DEMO</span><span>90 BPM / 16 STEPS</span></div>
+<section class:list={['demo-section', { 'demo-embedded': embedded, 'section-wrap': !embedded }]} id="beat-demo" aria-labelledby="demo-heading">
+  {!embedded && <div class="section-label"><span>BROWSER DEMO</span><span>90 BPM / 16 STEPS</span></div>}
   <div class="demo-intro"><h2 id="demo-heading">Try a pattern.</h2><p>A small browser demo inspired by Chopwell.<br/>Press play and tap the steps to change the beat.</p></div>
     <div class="beat-machine" aria-label="Interactive browser beat demo">
       <div class="machine-top"><div class="machine-title"><span class="tiny-wave" aria-hidden="true">▂▆█▃▇▂</span><strong>Drum sequencer</strong><span class="session-tag">DEMO SESSION / 001</span></div><div class="tempo"><span>90 BPM</span><span>4/4</span><span>16 STEPS</span></div></div>

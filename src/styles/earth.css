@@ -192,3 +192,15 @@ body:has(.landing) .sl-markdown-content { all:unset; display:block; }
  .midi-table tbody th{width:30%;}
  .demo-section{padding-top:35px;}
 }
+
+/* Compact playable demo in the opening section. */
+.demo-embedded { padding:0; margin:0; border:0; }
+.demo-embedded .demo-intro { align-items:center; margin-bottom:16px; gap:20px; }
+.demo-embedded .demo-intro h2 { font-size:25px; letter-spacing:-.8px; }
+.demo-embedded .demo-intro p { color:#e1edf9; font-size:11px; line-height:1.6; }
+.demo-embedded .beat-machine { border-color:#104e8b; box-shadow:0 8px 0 #105da8; }
+@media(max-width:700px){
+ .demo-embedded .demo-intro{gap:8px;}
+ .demo-embedded .demo-intro h2{font-size:23px;}
+ .demo-embedded .demo-intro p br{display:none;}
+}
