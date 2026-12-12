@@ -7,7 +7,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [starlight({
     title: 'Chopwell',
-    description: 'Chop samples. Make beats. Keep it simple stupid. Chopwell is a native music-making app for Mac, iPhone, and iPad, currently in TestFlight.',
+    description: 'Chop samples. Make beats. Keep it stupid simple, stupid. Chopwell is a native music-making app for Mac, iPhone, and iPad, currently in TestFlight.',
     customCss: ['./src/styles/earth.css'],
     components: {
       Header: './src/components/Header.astro',
