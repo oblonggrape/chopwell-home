@@ -2,7 +2,7 @@
 export const site = {
   creator: '',
   youtubeUrl: 'https://www.youtube.com/@chopwell',
-  testflightUrl: '',
+  testflightUrl: 'https://testflight.apple.com/join/YsnJR36f',
   contactEmail: '',
 };
 export const withBase = (path: string) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;

@@ -27,5 +27,16 @@ const instruments = [
       <p class="patch-limits">DX7II extension dumps, raw headerless voice data, and MIDI files aren’t accepted as patches. Compatibility covers voice data; sounds can differ from the original hardware. Other synth patch formats aren’t supported yet.</p>
     </div>
   </div>
+  <div class="midi-panel" id="midi" aria-labelledby="midi-heading">
+    <div class="midi-intro"><p class="eyebrow">MIDI / NOTES, ROUTING & SYNC</p><h3 id="midi-heading">Inside the app.<br/>Out to your gear.</h3><p>Sequence built-in instruments, send notes to hardware or other apps, and connect the arrangement to your MIDI setup.</p></div>
+    <div class="midi-grid">
+      <article><h4>Edit and arrange.</h4><p>Draw, cut, move, and resize piano-roll notes. Edit velocity, duplicate patterns, and repeat linked phrases across the arrangement.</p></article>
+      <article><h4>Record MIDI notes.</h4><p>Capture an external MIDI input with original timing and velocity. Keep loop takes, switch passes, and quantize to the grid afterward. Sustain becomes note length.</p></article>
+      <article><h4>Route and monitor.</h4><p>Choose a MIDI output and channel per track. Monitor/Thru routes incoming notes and controllers to external MIDI destinations, including supported apps through virtual ports.</p></article>
+      <article><h4>Shape the pattern.</h4><p>Chord voicings, arpeggiator, probability, and MIDI echo process notes while keeping the original pattern editable. Slide and accent add per-note control.</p></article>
+      <article><h4>Send or follow clock.</h4><p>Send MIDI Clock to multiple selected outputs, or receive clock from one source. Optional Start/Stop sync connects the transport to other MIDI gear or apps.</p></article>
+      <article class="midi-limits"><h4>Current limits.</h4><p>MIDI file import/export and controller-automation recording aren’t supported. Live monitoring is for external MIDI destinations. Record an external synth’s audio onto an audio track to include its sound in an export.</p></article>
+    </div>
+  </div>
   <p class="instrument-progress"><strong>In progress:</strong> CW7 development now includes a searchable sound library, category tags, auditioning, and live sound-control previews. This describes the current development version; availability depends on your TestFlight build.</p>
 </section>

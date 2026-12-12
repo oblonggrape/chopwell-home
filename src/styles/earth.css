@@ -173,3 +173,14 @@ body:has(.landing) .sl-markdown-content { all:unset; display:block; }
  .instrument-grid{grid-template-columns:1fr;gap:20px;}
  .patch-panel{padding:22px;margin-top:28px;}
 }
+
+.midi-panel { display:grid; grid-template-columns:1fr 2fr; gap:40px; margin-top:40px; padding-top:30px; border-top:4px solid var(--green); }
+.midi-intro .eyebrow { color:#526052; margin-bottom:14px; font-size:10px; }
+.midi-intro>p:last-child { margin-top:18px; color:#526052; font-size:14px; line-height:1.85; }
+.midi-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 28px; }
+.midi-grid article { min-width:0; }
+.midi-grid h4 { margin:0 0 9px; color:var(--ink); font-family:'Space Grotesk',sans-serif; font-size:17px; font-weight:600; line-height:1.4; }
+.midi-grid p { color:#526052; font-size:13px; line-height:1.85; }
+.midi-limits { border-left:3px solid var(--soil); padding-left:14px; }
+@media(max-width:900px){.midi-panel{grid-template-columns:1fr;gap:26px;}}
+@media(max-width:700px){.midi-grid{grid-template-columns:1fr;gap:22px;}.midi-panel{margin-top:28px;}}
