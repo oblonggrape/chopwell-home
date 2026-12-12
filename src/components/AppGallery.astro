@@ -1,0 +1,35 @@
+---
+import { withBase } from '../site';
+const landscape = [
+  { file: 'fm-piano-roll', title: 'Write melodies.', detail: 'CW7 FM and the piano roll.', alt: 'Chopwell in landscape with a CW7 FM pattern above a piano roll containing yellow notes.' },
+  { file: 'drum-sequencer-landscape', title: 'Sequence drums.', detail: 'The CW808 step sequencer in landscape.', alt: 'Chopwell CW808 drum sequencer in landscape, showing sixteen steps with kick and snare hits.' },
+];
+const portrait = [
+  { file: 'arrangement-portrait', title: 'Your arrangement.', detail: 'Audio, drums, and instruments on iPhone.', alt: 'Chopwell on iPhone in portrait with green, red, and purple audio clips alongside yellow drum and instrument patterns.' },
+  { file: 'drum-sequencer-portrait', title: 'Your drum patterns.', detail: 'The CW909 step sequencer in portrait.', alt: 'Chopwell on iPhone in portrait with the CW909 drum editor open under the arrangement, showing kick, snare, clap, and tom rows.' },
+];
+const imageUrl = (file: string) => withBase(`images/screenshots/${file}.jpg`);
+---
+<section class="screenshots-section" id="screenshots" aria-labelledby="screenshots-heading">
+  <div class="section-wrap">
+    <div class="section-label"><span>INSIDE CHOPWELL</span><span>TESTFLIGHT / EARTH MODE</span></div>
+    <div class="screenshots-intro"><h2 id="screenshots-heading">The app in action.</h2><p>Audio, drum patterns, and instruments.<br/>Portrait or landscape.</p></div>
+    <figure class="screenshot screenshot-featured">
+      <a href={imageUrl('arrangement-landscape')} target="_blank" rel="noopener noreferrer" aria-label="View the full landscape arrangement screenshot (opens in a new tab)"><img src={imageUrl('arrangement-landscape')} width="1280" height="590" alt="Chopwell’s landscape arrangement: green, red, and purple audio tracks on a blue timeline, with the loop range and editing toolbar visible." loading="lazy" decoding="async" /></a>
+      <figcaption><strong>Arrange your tracks.</strong><span>Audio clips and loop controls in landscape.</span></figcaption>
+    </figure>
+    <div class="screenshots-landscape">
+      {landscape.map(shot => <figure class="screenshot">
+        <a href={imageUrl(shot.file)} target="_blank" rel="noopener noreferrer" aria-label={`View ${shot.title.toLowerCase().replace(/\.$/, '')} screenshot at full size (opens in a new tab)`}><img src={imageUrl(shot.file)} width="1280" height="590" alt={shot.alt} loading="lazy" decoding="async" /></a>
+        <figcaption><strong>{shot.title}</strong><span>{shot.detail}</span></figcaption>
+      </figure>)}
+    </div>
+    <div class="screenshots-portrait">
+      <div class="portrait-copy"><p class="eyebrow">ON IPHONE</p><h3>Turn it.<br/>Keep working.</h3><p>The arrangement and editors work in portrait, too. Open a screenshot to see it full size.</p></div>
+      {portrait.map(shot => <figure class="screenshot screenshot-phone">
+        <a href={imageUrl(shot.file)} target="_blank" rel="noopener noreferrer" aria-label={`View ${shot.title.toLowerCase().replace(/\.$/, '')} screenshot at full size (opens in a new tab)`}><img src={imageUrl(shot.file)} width="590" height="1280" alt={shot.alt} loading="lazy" decoding="async" /></a>
+        <figcaption><strong>{shot.title}</strong><span>{shot.detail}</span></figcaption>
+      </figure>)}
+    </div>
+  </div>
+</section>

@@ -20,6 +20,7 @@ npm run preview
 ## Content and links
 
 - `src/components/Landing.astro`: landing page copy and browser drum demo.
+- `src/components/AppGallery.astro`: five original app screenshots, full-size image links, and captions.
 - `src/styles/earth.css`: layout and the app’s six Earth Mode colors.
 - `src/site.ts`: public creator name, YouTube URL, TestFlight invite URL, and optional contact email. Links only appear when configured. No public identity or invite link has been guessed.
 - `src/content/docs/getting-started.mdx`: first-steps guide, rendered by Starlight.
