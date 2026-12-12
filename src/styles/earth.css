@@ -145,3 +145,31 @@ body:has(.landing) .sl-markdown-content { all:unset; display:block; }
   .screenshot-phone figcaption strong { font-size:13px; }
   .screenshot-phone figcaption span { font-size:11px; }
 }
+
+/* Instrument names, sound design, and patch compatibility. */
+.instruments-section { border-top:1px solid var(--sl-color-hairline); }
+.instruments-intro { display:grid; grid-template-columns:1.2fr 1fr; gap:10%; align-items:start; margin-bottom:38px; }
+.instruments-intro>p { color:#526052; font-size:15px; line-height:1.85; }
+.instrument-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; }
+.instrument-card { border-top:4px solid var(--instrument-color); padding:20px 0 8px; min-width:0; }
+.landing .instrument-type { display:flex; gap:7px; align-items:center; font-size:9px; letter-spacing:1.3px; font-weight:700; margin-bottom:12px; }
+.instrument-type span { width:7px; height:7px; border-radius:50%; background:var(--instrument-color); }
+.landing .instrument-inspiration { margin-top:14px; font-size:14px; font-weight:600; line-height:1.7; }
+.landing .instrument-detail { margin-top:10px; color:#526052; font-size:13px; line-height:1.85; }
+.patch-panel { display:grid; grid-template-columns:1fr 1.5fr; gap:40px; margin-top:38px; padding:30px; background:#e7e8da; border:1px solid #cbd0bd; border-radius:8px; }
+.patch-intro .eyebrow { color:#675348; margin-bottom:12px; }
+.patch-intro>p:last-child { margin-top:18px; font-size:14px; line-height:1.8; }
+.patch-intro code { font-size:.95em; }
+.patch-details p { font-size:13px; line-height:1.85; }
+.patch-details p+p { margin-top:12px; }
+.patch-details .patch-limits { color:#526052; font-size:12px; }
+.landing .instrument-progress { margin-top:24px; color:#526052; font-size:12px; line-height:1.85; max-width:900px; }
+@media(max-width:900px){.instrument-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:700px){
+ .instruments-section .section-label{gap:18px;align-items:start;line-height:1.6;}
+ .instruments-section .section-label>span:last-child{text-align:right;}
+ .instruments-intro,.patch-panel{grid-template-columns:1fr;gap:22px;}
+ .instruments-intro{margin-bottom:28px;}
+ .instrument-grid{grid-template-columns:1fr;gap:20px;}
+ .patch-panel{padding:22px;margin-top:28px;}
+}

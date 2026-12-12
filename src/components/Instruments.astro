@@ -1,0 +1,31 @@
+---
+const instruments = [
+  { name: 'CW7 FM', type: 'MELODIC / FM', inspiration: 'Inspired by DX7-style six-operator FM synthesis.', detail: 'Eight voices, 32 algorithms, feedback, and editable operators and envelopes. Four original factory sounds, saved user sounds, and DX7/TX7 patch import.', color: 'var(--sun)' },
+  { name: 'CW808', type: 'DRUMS / SYNTHESIZED', inspiration: 'Inspired by classic 808-style drum synthesis.', detail: 'A 16-sound kit with accent and voice-specific sound controls. Replace individual sounds with your own samples and save custom kits.', color: 'var(--flower)' },
+  { name: 'CW606', type: 'DRUMS / SYNTHESIZED', inspiration: '606-inspired drums with original synthesized hats and cymbal.', detail: 'Kick, snare, closed and open hats, low and high toms, and cymbal. Per-sound controls and optional sample replacement.', color: 'var(--green)' },
+  { name: 'CW909', type: 'DRUMS / PROTOTYPE', inspiration: 'A 909-inspired synthesized kit.', detail: 'Ten sounds, including kick, snare, clap, hats, toms, rim, and cymbal. Hats and cymbal are synthesized approximations; there’s no ride yet.', color: 'var(--water)' },
+  { name: 'CWFM', type: 'DRUMS / FM', inspiration: 'An original two-operator FM percussion engine.', detail: 'Eleven percussion sounds with tuning, decay, FM depth, and ratio controls. Separate from the CW7 melodic synth.', color: 'var(--purple)' },
+  { name: 'Sine Prototype', type: 'MELODIC / PROTOTYPE', inspiration: 'A simple sine-wave instrument.', detail: 'Eight sequenced voices with a short attack and release. A basic tone source for the piano roll, mixer, and track effects.', color: 'var(--soil)' },
+];
+---
+<section class="instruments-section section-wrap" id="instruments" aria-labelledby="instruments-heading">
+  <div class="section-label"><span>INSTRUMENTS & PATCHES</span><span>DEVELOPMENT SNAPSHOT / DEC 12, 2026</span></div>
+  <div class="instruments-intro"><h2 id="instruments-heading">The current toolset.</h2><p>Built-in synths and drum machines, sequenced inside Chopwell. These are instruments with their own sound; classic-machine references describe their inspiration.</p></div>
+  <div class="instrument-grid">
+    {instruments.map(instrument => <article class="instrument-card" style={`--instrument-color:${instrument.color}`}>
+      <p class="instrument-type"><span aria-hidden="true"></span>{instrument.type}</p>
+      <h3>{instrument.name}</h3>
+      <p class="instrument-inspiration">{instrument.inspiration}</p>
+      <p class="instrument-detail">{instrument.detail}</p>
+    </article>)}
+  </div>
+  <div class="patch-panel" aria-labelledby="patch-heading">
+    <div class="patch-intro"><p class="eyebrow">BRING YOUR OWN SOUNDS</p><h3 id="patch-heading">Patch loading.</h3><p>CW7 FM’s current import format is <strong>DX7/TX7 SysEx (<code>.syx</code>)</strong>.</p></div>
+    <div class="patch-details">
+      <p><strong>Accepted:</strong> original single-voice dumps, 32-voice banks, and files containing multiple supported dumps. Up to 1 MB and 512 voices per import.</p>
+      <p>Audition a sound, load it without replacing your notes, edit it, and save your own version. Imported banks and saved sounds stay in your local library.</p>
+      <p class="patch-limits">DX7II extension dumps, raw headerless voice data, and MIDI files aren’t accepted as patches. Compatibility covers voice data; sounds can differ from the original hardware. Other synth patch formats aren’t supported yet.</p>
+    </div>
+  </div>
+  <p class="instrument-progress"><strong>In progress:</strong> CW7 development now includes a searchable sound library, category tags, auditioning, and live sound-control previews. This describes the current development version; availability depends on your TestFlight build.</p>
+</section>
