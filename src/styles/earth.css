@@ -103,7 +103,17 @@ body:has(.landing) .sl-markdown-content { all:unset; display:block; }
 .screenshots-intro { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:35px; }
 .screenshots-intro p { color:#fff1dd; font-size:14px; line-height:1.8; }
 .screenshot { min-width:0; }
-.screenshot a { display:block; border-radius:8px; overflow:hidden; background:var(--water); outline-offset:5px; }
+.screenshot a {
+  display:block;
+  border:2px solid color-mix(in srgb, var(--sun) 70%, transparent);
+  border-radius:10px;
+  overflow:hidden;
+  background:var(--water);
+  box-shadow:0 8px 24px rgb(36 25 18 / 18%);
+  outline-offset:5px;
+  transition:border-color .15s ease;
+}
+.screenshot a:hover { border-color:var(--sun); }
 .screenshot a:focus-visible { outline-color:var(--sun); }
 .screenshot img { display:block; width:100%; height:auto; }
 .screenshot figcaption { display:flex; flex-direction:column; gap:4px; margin-top:15px; line-height:1.5; }
