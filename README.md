@@ -30,24 +30,25 @@ The demo generates its own kick, snare, and hi-hat sounds with Web Audio after a
 
 ## Publish
 
-The build output is `dist/`. Use any static host. Set the final URL before building so Astro can generate canonical metadata and a sitemap:
+Public website: [oblonggrape.com/chopwell/](https://oblonggrape.com/chopwell/).
+
+The main `oblonggrape/oblonglabs` deployment builds this repository from `main`
+and publishes it under `/chopwell/`. To preview the permanent address locally:
 
 ```sh
-SITE_URL=https://your-domain.example npm run build
+SITE_URL=https://oblonggrape.com BASE_PATH=/chopwell/ npm run build
+BASE_PATH=/chopwell/ npm run preview
 ```
 
-For GitHub Pages under a repository path:
+The site works locally at `/` without these variables. The build output is `dist/`.
 
-```sh
-SITE_URL=https://YOUR-USERNAME.github.io BASE_PATH=/chopwell-home npm run build
-```
+After editing this site, commit and push to `main` in `oblonggrape/chopwell-home`.
+Then run **Actions → Deploy website to GitHub Pages → Run workflow** in
+[`oblonggrape/oblonglabs`](https://github.com/oblonggrape/oblonglabs/actions)
+to update the public website. Pushing to `main` in `oblonglabs` also rebuilds it.
 
-The site works locally without these variables. Set real URLs, identity, and the final domain before launch. Publishing and search engine indexing are separate from this local first pass.
+The workflow in this repository continues to publish a separate GitHub Pages
+copy using its repository base path. It does not refresh the shared domain;
+use the Oblong Labs workflow for that.
 
 Built using [Starlight component overrides](https://starlight.astro.build/guides/overriding-components/) and [custom CSS](https://starlight.astro.build/guides/css-and-tailwind/).
-
-## GitHub Pages deployment
-
-The repository is `oblonggrape/chopwell-home`. The Pages workflow derives the site URL and repository base path from the GitHub owner and repository name on every push to `main`, so renaming either keeps the generated asset paths correct. In GitHub repository Settings → Pages, set Source to **GitHub Actions**.
-
-Public website: https://oblonggrape.github.io/chopwell-home/
