@@ -1,11 +1,11 @@
 ---
 import AudioSpecs from './AudioSpecs.astro';
 const instruments = [
-  { name: 'CW7 FM', kind: 'Melodic FM', design: 'DX7-style, six operators', capabilities: '8 voices · 32 algorithms · editable operators/envelopes · factory and saved sounds · DX7/TX7 .syx import', color: 'var(--sun)' },
   { name: 'CW808', kind: 'Drum synth', design: '808-inspired', capabilities: '16 sounds · accent and per-voice controls · sample replacement · saved kits', color: 'var(--flower)' },
   { name: 'CW606', kind: 'Drum synth', design: '606-inspired; original hats/cymbal', capabilities: '7 sounds · per-voice controls · sample replacement', color: 'var(--green)' },
   { name: 'CW909', kind: 'Drum prototype', design: '909-inspired', capabilities: '10 sounds · synthesized hats/cymbal · sample replacement · no ride yet', color: 'var(--water)' },
   { name: 'CWFM', kind: 'FM percussion', design: 'Original two-operator FM', capabilities: '11 sounds · tuning, decay, FM depth, and ratio controls', color: 'var(--purple)' },
+  { name: 'Omaha-DX8', kind: 'FM synthesizer', design: 'DX7-style, six operators', capabilities: '8 voices · 32 algorithms · editable operators/envelopes · factory and saved sounds · DX7/TX7 .syx import', color: 'var(--sun)' },
   { name: 'Earth-16', kind: 'Polyphonic synth', design: 'Dual-oscillator subtractive synthesis', capabilities: '16 voices · 20 presets · resonant ladder filter · amp/filter envelopes · LFO modulation', color: 'var(--soil)' },
 ];
 const midi = [
@@ -40,10 +40,10 @@ const midi = [
   <details class="compatibility-details">
     <summary>Patch formats & current limits <span aria-hidden="true">+</span></summary>
     <div class="compatibility-copy">
-      <p><strong>CW7 FM patches:</strong> original DX7/TX7 SysEx (<code>.syx</code>) single-voice dumps, 32-voice banks, or multiple supported dumps in one file. Up to 1 MB and 512 voices per import. Audition, load without replacing notes, edit, and save your own version locally.</p>
+      <p><strong>Omaha-DX8 patches:</strong> original DX7/TX7 SysEx (<code>.syx</code>) single-voice dumps, 32-voice banks, or multiple supported dumps in one file. Up to 1 MB and 512 voices per import. Audition, load without replacing notes, edit, and save your own version locally.</p>
       <p><strong>Patch limits:</strong> DX7II extension dumps, raw headerless data, and MIDI files aren’t accepted as patches. Other synth patch formats aren’t supported yet. Classic-machine references describe inspiration; voice-data compatibility doesn’t guarantee an exact hardware sound.</p>
       <p><strong>MIDI limits:</strong> no MIDI file import/export or controller-automation recording. Live monitoring routes to external MIDI destinations. Record an external synth’s audio onto an audio track to include its sound in an export.</p>
     </div>
   </details>
-  <p class="instrument-progress"><strong>Recent synth work:</strong> searchable CW7 sound library, category tags, auditioning, and live sound-control previews.</p>
+  <p class="instrument-progress"><strong>Recent synth work:</strong> searchable Omaha-DX8 sound library, category tags, auditioning, and live sound-control previews.</p>
 </section>
