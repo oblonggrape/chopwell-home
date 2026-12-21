@@ -229,3 +229,34 @@ body:has(.landing) .sl-markdown-content { all:unset; display:block; }
  .follow-links .button { flex:1 1 230px; }
 }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+/* Moving a beat between devices. */
+.sync-section { background:var(--purple); color:white; }
+.sync-section .section-wrap { padding-top:64px; padding-bottom:64px; }
+.sync-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:7%; align-items:center; }
+.landing .sync-small { color:#f0ddf6; font-size:14px; line-height:1.8; margin-top:14px; }
+.landing .sync-wifi { border-top:1px solid #ffffff59; margin-top:24px; padding-top:20px; font-size:14px; line-height:1.8; }
+
+/* Singles, EPs, and albums. */
+.album-section { background:var(--sun); color:var(--ink); }
+.album-intro { display:grid; grid-template-columns:1.2fr 1fr; gap:7%; align-items:end; margin-bottom:36px; }
+.album-intro p { font-size:16px; line-height:1.8; max-width:430px; }
+.album-shot { margin:0; min-width:0; }
+.album-shot a { display:block; border-radius:12px; overflow:hidden; box-shadow:7px 8px 0 rgb(36 50 41 / 22%); }
+.album-shot a:focus-visible { outline-color:var(--ink); }
+.album-shot img { display:block; width:100%; height:auto; }
+.album-shot figcaption { font-size:14px; line-height:1.7; margin-top:22px; max-width:620px; }
+.album-grid { display:grid; grid-template-columns:1fr 1fr; gap:7%; align-items:center; margin-top:56px; }
+.landing .album-files h3 { font-size:32px; letter-spacing:-1px; margin-bottom:14px; }
+.landing .album-files>p { font-size:15px; line-height:1.8; margin-bottom:24px; }
+.file-tree { background:var(--ink); color:#fff4d2; border-radius:10px; padding:22px 24px; font:13px/1.95 ui-monospace,Menlo,monospace; overflow-wrap:anywhere; }
+.file-tree p { color:var(--sun); font-weight:700; }
+.file-tree ul { list-style:none; margin:4px 0 0; padding:0 0 0 16px; border-left:1px solid #fff4d24d; }
+.file-tree li span { color:#c3cbbd; margin-left:12px; font-size:11px; }
+@media(max-width:700px){
+  .sync-section .section-wrap { padding-top:44px; padding-bottom:44px; }
+  .sync-grid,.album-intro,.album-grid { grid-template-columns:1fr; gap:24px; }
+  .album-grid { gap:44px; margin-top:44px; }
+  .album-files h3 { font-size:28px; }
+  .file-tree { padding:18px; font-size:12px; }
+}

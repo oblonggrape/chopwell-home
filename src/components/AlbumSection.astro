@@ -1,0 +1,31 @@
+---
+import { withBase } from '../site';
+const cover = withBase('images/screenshots/cover-editor.webp');
+const tracklist = withBase('images/screenshots/album-tracklist.webp');
+// The folder Chopwell exported for this demo album, with WAV masters turned on.
+const files = [
+  ['01 - Last Stop.m4a'], ['02 - Window Seat.m4a'], ['03 - Transfer Slip.m4a'], ['04 - Late Bus Home.m4a'], ['05 - Porch Light.m4a'],
+  ['Cover.png', '3000 × 3000'], ['Credits.txt'], ['Tracklist.m3u8'], ['Album.json'], ['Lyrics/'], ['WAV Masters/', 'optional'],
+];
+---
+<section class="album-section" id="albums" aria-labelledby="album-heading">
+  <div class="section-wrap">
+    <div class="section-label"><span>SINGLES / EPS / ALBUMS</span></div>
+    <div class="album-intro"><h2 id="album-heading">Now make it<br/>a record.</h2><p>Put your beats in order, make the cover, and export the whole thing. You never have to leave the app.</p></div>
+    <figure class="album-shot">
+      <a href={cover} target="_blank" rel="noopener noreferrer" aria-label="View the cover editor screenshot at full size (opens in a new tab)"><img src={cover} width="1600" height="1114" loading="lazy" decoding="async" alt="Chopwell’s cover editor, with the title “Late Bus Home” being placed over an illustration of a green bus at sunset, and font, size, and color controls at the right." /></a>
+      <figcaption><strong>Make the cover.</strong> Bring a photo or artwork, then add your title, filters, and an Explicit badge if you’ve earned it.</figcaption>
+    </figure>
+    <div class="album-grid">
+      <figure class="album-shot">
+        <a href={tracklist} target="_blank" rel="noopener noreferrer" aria-label="View the tracklist screenshot at full size (opens in a new tab)"><img src={tracklist} width="1120" height="1376" loading="lazy" decoding="async" alt="A Chopwell collection called Late Bus Home with five tracks, its cover, and a runtime bar marked single, EP, and album." /></a>
+        <figcaption><strong>Order the tracks.</strong> The runtime bar shows whether you’ve got a single, an EP, or an album.</figcaption>
+      </figure>
+      <div class="album-files">
+        <h3>Get a proper folder.</h3>
+        <p>Tagged songs with the artwork inside, plus the cover, credits, and playlist. All in one ZIP.</p>
+        <div class="file-tree"><p>Oblong Grape - Late Bus Home/</p><ul>{files.map(([name, note]) => <li>{name}{note && <span>{note}</span>}</li>)}</ul></div>
+      </div>
+    </div>
+  </div>
+</section>
