@@ -24,7 +24,7 @@ npm run preview
 - `src/styles/earth.css`: layout and the app’s six Earth Mode colors.
 - `src/site.ts`: public creator name, YouTube URL, TestFlight invite URL, and optional contact email. Links only appear when configured. No public identity or invite link has been guessed.
 - `src/content/docs/getting-started.mdx`: first-steps guide, rendered by Starlight.
-- `public/images/track-fx.png`: actual app FX preview, copied from the local app diagnostics. The hero sequencer is an interactive browser illustration, not an app screenshot.
+- `public/images/screenshots/`: pictures of the app itself, with a demo beat loaded. The hero sequencer is an interactive browser illustration, not an app screenshot.
 
 The demo generates its own kick, snare, and hi-hat sounds with Web Audio after a click. No audio files, tracking, form collection, or backend are used. The app icon, favicon, and Apple touch icon use the original Chopwell app assets.
 

@@ -5,8 +5,10 @@ const instruments = [
   { name: 'CW606', kind: 'Drum synth', design: '606-inspired; original hats/cymbal', capabilities: '7 sounds · per-voice controls · sample replacement', color: 'var(--green)' },
   { name: 'CW909', kind: 'Drum prototype', design: '909-inspired', capabilities: '10 sounds · synthesized hats/cymbal · sample replacement · no ride yet', color: 'var(--water)' },
   { name: 'CWFM', kind: 'FM percussion', design: 'Original two-operator FM', capabilities: '11 sounds · tuning, decay, FM depth, and ratio controls', color: 'var(--purple)' },
-  { name: 'Omaha-DX8', kind: 'FM synthesizer', design: 'DX7-style, six operators', capabilities: '8 voices · 32 algorithms · editable operators/envelopes · factory and saved sounds · DX7/TX7 .syx import', color: 'var(--sun)' },
-  { name: 'Earth-16', kind: 'Polyphonic synth', design: 'Dual-oscillator subtractive synthesis', capabilities: '16 voices · 20 presets · resonant ladder filter · amp/filter envelopes · LFO modulation', color: 'var(--soil)' },
+  { name: 'Chop Engine', kind: 'Sampler', design: 'Sixteen-pad sample chopper', capabilities: '16 pads · chop at hits or into equal parts · tune, decay, pan, reverse, and choke per pad · samples up to a minute', color: 'var(--green)' },
+  { name: 'Omaha OG7', kind: 'FM synthesizer', design: 'DX7-style, six operators', capabilities: '8 voices · 32 algorithms · editable operators/envelopes · factory and saved sounds · DX7/TX7 .syx import', color: 'var(--sun)' },
+  { name: 'Earth-16', kind: 'Polyphonic synth', design: 'Dual-oscillator subtractive synthesis', capabilities: '16 voices · 44 presets · resonant ladder filter · amp/filter envelopes · LFO modulation', color: 'var(--soil)' },
+  { name: 'OG Grains', kind: 'Granular synth', design: 'Plays small grains of a sample', capabilities: '24 factory sounds · use your own sample · opens OG Grains sound files', color: 'var(--water)' },
 ];
 const midi = [
   ['Edit & arrange', 'Piano roll, note velocity, cut/move/resize, pattern duplication, and linked phrase repeats.'],
@@ -17,7 +19,7 @@ const midi = [
 ];
 ---
 <section class="instruments-section section-wrap" id="instruments" aria-labelledby="instruments-heading">
-  <div class="section-label"><span>THE DETAILS</span><span>DEVELOPMENT SNAPSHOT / DEC 12, 2026</span></div>
+  <div class="section-label"><span>THE DETAILS</span><span>DEVELOPMENT SNAPSHOT / DEC 21, 2026</span></div>
   <div class="toolset-heading"><h2 id="instruments-heading">Tools at a glance.</h2><p>Current development features. Availability depends on your TestFlight build.</p></div>
   <div class="spec-table-scroll" role="region" aria-label="Instrument capabilities table" tabindex="0">
     <table class="spec-table instrument-table">
@@ -40,10 +42,10 @@ const midi = [
   <details class="compatibility-details">
     <summary>Patch formats & current limits <span aria-hidden="true">+</span></summary>
     <div class="compatibility-copy">
-      <p><strong>Omaha-DX8 patches:</strong> original DX7/TX7 SysEx (<code>.syx</code>) single-voice dumps, 32-voice banks, or multiple supported dumps in one file. Up to 1 MB and 512 voices per import. Audition, load without replacing notes, edit, and save your own version locally.</p>
+      <p><strong>Omaha OG7 patches:</strong> original DX7/TX7 SysEx (<code>.syx</code>) single-voice dumps, 32-voice banks, or multiple supported dumps in one file. Up to 1 MB and 512 voices per import. Audition, load without replacing notes, edit, and save your own version locally.</p>
       <p><strong>Patch limits:</strong> DX7II extension dumps, raw headerless data, and MIDI files aren’t accepted as patches. Other synth patch formats aren’t supported yet. Classic-machine references describe inspiration; voice-data compatibility doesn’t guarantee an exact hardware sound.</p>
       <p><strong>MIDI limits:</strong> no MIDI file import/export or controller-automation recording. Live monitoring routes to external MIDI destinations. Record an external synth’s audio onto an audio track to include its sound in an export.</p>
     </div>
   </details>
-  <p class="instrument-progress"><strong>Recent synth work:</strong> searchable Omaha-DX8 sound library, category tags, auditioning, and live sound-control previews.</p>
+  <p class="instrument-progress"><strong>New lately:</strong> Chop Engine, OG Grains, the Flux effect, Beats warp for drum loops, and six color themes.</p>
 </section>

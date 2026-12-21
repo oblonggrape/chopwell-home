@@ -1,35 +1,57 @@
 ---
 import { withBase } from '../site';
-const landscape = [
-  { file: 'fm-piano-roll', title: 'Write melodies.', detail: 'Omaha-DX8 and the piano roll.', alt: 'Chopwell in landscape with a Omaha-DX8 pattern above a piano roll containing yellow notes.' },
-  { file: 'drum-sequencer-landscape', title: 'Sequence drums.', detail: 'The CW808 step sequencer in landscape.', alt: 'Chopwell CW808 drum sequencer in landscape, showing sixteen steps with kick and snare hits.' },
+const themes = ['Earth', 'Desert', 'Boreal', 'Arctic', 'Light', 'Dark'];
+const editors = [
+  { file: 'chop-engine', title: 'Chop it up.', detail: 'Chop Engine puts the pieces of a sample on sixteen pads.', alt: 'Chopwell’s Chop Engine: a step grid for four pads, with the sample waveform and pad controls below.' },
+  { file: 'piano-roll', title: 'Write the chords.', detail: 'Omaha OG7 in the piano roll.', alt: 'Chopwell’s piano roll with an Omaha OG7 chord pattern in yellow notes, under the arrangement.' },
 ];
-const portrait = [
-  { file: 'arrangement-portrait', title: 'Your arrangement.', detail: 'Audio, drums, and instruments on iPhone.', alt: 'Chopwell on iPhone in portrait with green, red, and purple audio clips alongside yellow drum and instrument patterns.' },
-  { file: 'drum-sequencer-portrait', title: 'Your drum patterns.', detail: 'The CW909 step sequencer in portrait.', alt: 'Chopwell on iPhone in portrait with the CW909 drum editor open under the arrangement, showing kick, snare, clap, and tom rows.' },
+const phones = [
+  { file: 'iphone-arrange', title: 'The whole beat.', detail: 'Audio, drums, and synths.', alt: 'Chopwell on iPhone, showing break, Rhodes, vocal, and string clips above drum and synth patterns.' },
+  { file: 'iphone-drums', title: 'The drums.', detail: 'CW808 on the step grid.', alt: 'Chopwell on iPhone with the CW808 step sequencer open below the arrangement.' },
+  { file: 'iphone-chops', title: 'The chops.', detail: 'Chop Engine and its pads.', alt: 'Chopwell on iPhone with Chop Engine’s pads and sample waveform open below the arrangement.' },
 ];
-const imageUrl = (file: string) => withBase(`images/screenshots/${file}.jpg`);
+const imageUrl = (file: string) => withBase(`images/screenshots/${file}.webp`);
 ---
 <section class="screenshots-section" id="screenshots" aria-labelledby="screenshots-heading">
   <div class="section-wrap">
-    <div class="section-label"><span>INSIDE CHOPWELL</span><span>TESTFLIGHT / EARTH MODE</span></div>
-    <div class="screenshots-intro"><h2 id="screenshots-heading">The app in action.</h2><p>Audio, drum patterns, and instruments.<br/>Portrait or landscape.</p></div>
-    <figure class="screenshot screenshot-featured">
-      <a href={imageUrl('arrangement-landscape')} target="_blank" rel="noopener noreferrer" aria-label="View the full landscape arrangement screenshot (opens in a new tab)"><img src={imageUrl('arrangement-landscape')} width="1280" height="590" alt="Chopwell’s landscape arrangement: green, red, and purple audio tracks on a blue timeline, with the loop range and editing toolbar visible." loading="lazy" decoding="async" /></a>
-      <figcaption><strong>Arrange your tracks.</strong><span>Audio clips and loop controls in landscape.</span></figcaption>
-    </figure>
+    <div class="section-label"><span>INSIDE CHOPWELL</span><span>MAC / IPHONE / IPAD</span></div>
+    <div class="screenshots-intro"><h2 id="screenshots-heading">The app in action.</h2><p>Six color themes. Pick one and see.<br/>In the app, you can rotate or invert them too.</p></div>
+    <div data-themes>
+      <div class="theme-controls" role="group" aria-label="Choose a color theme">
+        {themes.map((theme, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{theme}</button>)}
+      </div>
+      <figure class="screenshot screenshot-featured">
+        <div class="theme-stage">
+          {themes.map((theme, i) => <a href={imageUrl(`arrangement-${theme.toLowerCase()}`)} target="_blank" rel="noopener noreferrer" hidden={i !== 0} aria-label={`View the ${theme} arrangement screenshot at full size (opens in a new tab)`}><img src={imageUrl(`arrangement-${theme.toLowerCase()}`)} width="2000" height="1250" alt={`Chopwell’s arrangement in the ${theme} theme: break, Rhodes, vocal, and string clips above drum and synth patterns, with the mixer at the right.`} loading="lazy" decoding="async" /></a>)}
+        </div>
+        <figcaption><strong>Arrange your tracks.</strong><span>Audio clips, drums, and synths on one timeline.</span></figcaption>
+      </figure>
+      <span class="sr-only" data-theme-status role="status" aria-live="polite"></span>
+    </div>
     <div class="screenshots-landscape">
-      {landscape.map(shot => <figure class="screenshot">
-        <a href={imageUrl(shot.file)} target="_blank" rel="noopener noreferrer" aria-label={`View ${shot.title.toLowerCase().replace(/\.$/, '')} screenshot at full size (opens in a new tab)`}><img src={imageUrl(shot.file)} width="1280" height="590" alt={shot.alt} loading="lazy" decoding="async" /></a>
+      {editors.map(shot => <figure class="screenshot">
+        <a href={imageUrl(shot.file)} target="_blank" rel="noopener noreferrer" aria-label={`View ${shot.title.toLowerCase().replace(/\.$/, '')} screenshot at full size (opens in a new tab)`}><img src={imageUrl(shot.file)} width="1600" height="1114" alt={shot.alt} loading="lazy" decoding="async" /></a>
         <figcaption><strong>{shot.title}</strong><span>{shot.detail}</span></figcaption>
       </figure>)}
     </div>
+    <div class="portrait-copy"><p class="eyebrow">ON IPHONE</p><h3>Same beat. Smaller screen.</h3><p>The arrangement, the grid, and the instruments all come along.</p></div>
     <div class="screenshots-portrait">
-      <div class="portrait-copy"><p class="eyebrow">ON IPHONE</p><h3>Turn it.<br/>Keep working.</h3><p>The arrangement and editors work in portrait, too. Open a screenshot to see it full size.</p></div>
-      {portrait.map(shot => <figure class="screenshot screenshot-phone">
-        <a href={imageUrl(shot.file)} target="_blank" rel="noopener noreferrer" aria-label={`View ${shot.title.toLowerCase().replace(/\.$/, '')} screenshot at full size (opens in a new tab)`}><img src={imageUrl(shot.file)} width="590" height="1280" alt={shot.alt} loading="lazy" decoding="async" /></a>
+      {phones.map(shot => <figure class="screenshot screenshot-phone">
+        <a href={imageUrl(shot.file)} target="_blank" rel="noopener noreferrer" aria-label={`View ${shot.title.toLowerCase().replace(/\.$/, '')} screenshot at full size (opens in a new tab)`}><img src={imageUrl(shot.file)} width="720" height="1565" alt={shot.alt} loading="lazy" decoding="async" /></a>
         <figcaption><strong>{shot.title}</strong><span>{shot.detail}</span></figcaption>
       </figure>)}
     </div>
   </div>
 </section>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-themes]').forEach(gallery => {
+    const shots = [...gallery.querySelectorAll<HTMLElement>('.theme-stage>a')];
+    const buttons = [...gallery.querySelectorAll<HTMLButtonElement>('.theme-controls button')];
+    const status = gallery.querySelector<HTMLElement>('[data-theme-status]')!;
+    buttons.forEach((button, index) => button.addEventListener('click', () => {
+      shots.forEach((shot, i) => { shot.hidden = i !== index; });
+      buttons.forEach((other, i) => other.setAttribute('aria-pressed', String(i === index)));
+      status.textContent = `${button.textContent} theme shown.`;
+    }));
+  });
+</script>
