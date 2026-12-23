@@ -260,3 +260,16 @@ body:has(.landing) .sl-markdown-content { all:unset; display:block; }
   .album-files h3 { font-size:28px; }
   .file-tree { padding:18px; font-size:12px; }
 }
+
+/* Walkthrough pages. On narrow screens, leave room for the page menu button. */
+.site-header nav a { white-space:nowrap; }
+@media(max-width:799px){ :root[data-has-sidebar] .site-header { padding-right:4.25rem; } }
+@media(max-width:360px){ :root[data-has-sidebar] .site-header .nav-cta>span { display:none; } :root[data-has-sidebar] .wordmark { font-size:22px; } }
+.sl-markdown-content .guide-shot { margin:1.75rem 0; padding:8px; border:1px solid var(--ink); border-radius:12px; background:var(--sun); }
+.sl-markdown-content .guide-shot a { display:block; border-radius:5px; overflow:hidden; background:var(--water); }
+.sl-markdown-content .guide-shot img { display:block; width:100%; height:auto; }
+.sl-markdown-content .guide-shot figcaption { margin:0; padding:10px 5px 3px; color:var(--ink); font-size:13px; line-height:1.5; }
+.sl-markdown-content .guide-shot-phone { max-width:300px; margin-inline:auto; }
+.sl-markdown-content .starlight-aside { border-color:var(--green); background:#e7e8da; }
+.sl-markdown-content .starlight-aside__title { color:var(--sl-color-text-accent); }
+.sl-markdown-content .starlight-aside__content a { color:var(--sl-color-text-accent); }

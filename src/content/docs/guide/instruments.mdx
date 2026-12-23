@@ -1,0 +1,52 @@
+---
+title: Instruments and MIDI
+description: Play the built-in synths, write notes, and connect your gear.
+editUrl: false
+lastUpdated: false
+sidebar:
+  order: 5
+---
+import Shot from '../../../components/Shot.astro';
+
+## Add an instrument
+
+Open the **MIDI** menu in the **Samples** strip.
+
+| Instrument | What it is |
+|---|---|
+| **Omaha OG7** | Six-operator FM synth. Imports DX7 `.syx` sounds. |
+| **Earth-16** | Warm two-oscillator synth |
+| **OG Grains** | Plays tiny grains of a sample |
+| **External MIDI Track** | Sends notes to your own synth or app |
+
+:::note
+The current beta still lists Omaha OG7 as **Omaha CW7**, and OG Grains as **Whole Grains**.
+:::
+
+## Write notes
+
+Open a track's piano roll with its piano-keys button, or double-tap a pattern. With **Select**, tap to draw a note, drag to move it, and drag its right edge to resize it.
+
+Choose the grid, note length, and phrase length along the top of the editor. A short phrase repeats to fill a longer clip.
+
+<Shot file="piano-roll" alt="A chord pattern in the piano roll under the arrangement.">A chord pattern on Omaha OG7.</Shot>
+
+## Play it live
+
+**Play** in the editor opens a keyboard or pads with its own record button. A MIDI controller works too: turn on **MIDI In** and choose it.
+
+## Change the sound
+
+**Sound** in the editor opens the synth's presets and controls.
+
+## MIDI effects
+
+**MIDI FX** has arpeggiator, probability, echo, and chord. Your written notes stay as they are.
+
+## Import a MIDI file
+
+Use **Import** and pick a `.mid` file. Choose which layers to bring in and an instrument for each.
+
+## External gear
+
+External instruments don't end up in a WAV export. Record their sound onto an audio track first.

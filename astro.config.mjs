@@ -15,7 +15,8 @@ export default defineConfig({
       Footer: './src/components/Footer.astro',
       PageTitle: './src/components/PageTitle.astro',
     },
-    sidebar: [{ label: 'First steps', link: '/getting-started/' }],
+    // A new .mdx file in src/content/docs/guide/ shows up here by itself, placed by its sidebar.order.
+    sidebar: [{ label: 'Walkthrough', items: ['getting-started', { autogenerate: { directory: 'guide' } }] }],
     pagefind: false,
     head: [
       { tag: 'meta', attrs: { name: 'theme-color', content: '#1976D2' } },

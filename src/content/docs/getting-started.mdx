@@ -1,37 +1,56 @@
 ---
 title: Your first beat
-description: A quick introduction to making a beat in the Chopwell TestFlight beta.
+description: Make a beat in Chopwell from a loop, some chops, and a drum pattern.
 editUrl: false
 lastUpdated: false
+sidebar:
+  order: 0
 ---
 import { site } from '../../site';
+import Shot from '../../components/Shot.astro';
 
 <a href={site.testflightUrl}>Join the Chopwell beta on TestFlight →</a>
 
-Chopwell is currently in TestFlight. Controls and features may change as the app develops.
+This takes you from an empty project to a finished audio file. You need one audio file with a loop on it.
 
-## Start with a sound
+:::note
+Chopwell is in beta, so buttons may move. This walkthrough was checked against the December 2026 beta.
+:::
 
-Create a project, then choose **Import Audio** to add a sample or loop. Each imported file becomes its own audio track. On Mac, you can also drop an audio file into an open project.
+## 1. Start a beat
 
-## Find the pocket
+On the **Projects** screen, tap **New Beat**. It's named with today's date, and you can rename it later in **Settings → Project**.
 
-Set your project BPM in the transport. For a tempo-matched loop, check its **Original BPM** in the inspector. Use **One-shot drums** for individual hits that should keep their natural speed.
+## 2. Bring in a loop
 
-## Chop and arrange
+Press the **Import** button (the arrow pointing into a box) in the top bar and pick your file. On Mac you can also drop the file onto the window. Each file gets its own track.
 
-Use **Grid Split** for cuts on the grid, or **Free Cut** to cut wherever you tap. Select a clip to move it, trim it, reverse it, or change its pitch. **Cut & Repeat** copies the preceding interval into the next one. Undo is there when you need it.
+## 3. Set the tempo
 
-## Build a drum pattern
+Type your tempo into the **BPM** box in the top bar. Loops longer than a second and up to 30 seconds stretch to follow it and keep their pitch.
 
-Open the drum editor from **Samples** to create a pattern. Add hits on the step grid, then return to the arrangement to build out your idea.
+If the loop drifts, open **Settings → Clip** and correct its **Original BPM**.
 
-## Shape the sound
+## 4. Loop it and press play
 
-Open a track’s **FX** panel for EQ, filter, chorus, compression, drive, and sends to reverb and delay. Keep it simple to start: a good sample and a few well-placed hits go a long way.
+Turn on the **Loop** button in the top bar, then drag the ends of the loop bracket above the timeline around the part you want. Press **Play**, or the space bar on Mac.
 
-## Save and keep going
+<Shot file="arrangement-earth" alt="A Chopwell arrangement with audio tracks, a drum machine, and a synth, with the loop bracket over bars 3 and 4.">A beat further along: loops, chops, drums, and keys, with the loop bracket over two bars.</Shot>
 
-Projects autosave locally. You can also use **Save** to flush pending changes. When your idea is ready to leave the app, use the project’s export controls to render audio.
+## 5. Chop it
 
-Beta features are still being tested. Keep copies of source audio and exported work that matters to you.
+Choose **Grid Split** (the curly braces) in the bottom bar and tap the loop where you want cuts. Switch back to **Select**, then drag the pieces around (on Mac, by their title bars). Anything you move onto replaces what was there, and **Undo** brings it back.
+
+## 6. Add drums
+
+In the **Samples** strip, open the **MIDI** menu and choose **CW808**. A step grid opens. Tap squares to put hits on them.
+
+## 7. Export it
+
+Press the **Export** button (the paper plane) and choose **Full Arrangement**. You get a WAV file.
+
+## Next
+
+- [Find your way around](../guide/screen/)
+- [Samples and loops](../guide/samples/)
+- [Chopping and arranging](../guide/chopping/)

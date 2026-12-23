@@ -1,6 +1,6 @@
 # Chopwell website
 
-A static Astro + Starlight site with a custom Earth Mode landing page and a Starlight first-steps guide.
+A static Astro + Starlight site with a custom Earth Mode landing page and a Starlight walkthrough of the app.
 
 ## Run locally
 
@@ -23,10 +23,30 @@ npm run preview
 - `src/components/AppGallery.astro`: five original app screenshots, full-size image links, and captions.
 - `src/styles/earth.css`: layout and the app’s six Earth Mode colors.
 - `src/site.ts`: public creator name, YouTube URL, TestFlight invite URL, and optional contact email. Links only appear when configured. No public identity or invite link has been guessed.
-- `src/content/docs/getting-started.mdx`: first-steps guide, rendered by Starlight.
+- `src/content/docs/getting-started.mdx` and `src/content/docs/guide/`: the walkthrough (see below).
 - `public/images/screenshots/`: pictures of the app itself, with a demo beat loaded. The hero sequencer is an interactive browser illustration, not an app screenshot.
 
 The demo generates its own kick, snare, and hi-hat sounds with Web Audio after a click. No audio files, tracking, form collection, or backend are used. The app icon, favicon, and Apple touch icon use the original Chopwell app assets.
+
+## Updating the walkthrough
+
+Each topic is one file of plain text:
+
+| File | Page |
+|---|---|
+| `src/content/docs/getting-started.mdx` | Your first beat |
+| `src/content/docs/guide/screen.mdx` | Find your way around |
+| `guide/samples.mdx`, `guide/chopping.mdx` | Samples; chopping and arranging |
+| `guide/drums.mdx`, `guide/instruments.mdx` | Drums; instruments and MIDI |
+| `guide/mixing.mdx`, `guide/recording.mdx` | Effects and mixing; recording |
+| `guide/export.mdx`, `guide/shortcuts.mdx` | Export, albums and sync; Mac shortcuts |
+
+- **Change a page:** edit its file. Use the button names exactly as the app shows them.
+- **Add a page:** add an `.mdx` file in `guide/` with a `title`, a `description` and `sidebar.order`. It appears in the menu by itself.
+- **Pictures:** `<Shot file="chop-engine" alt="…">Caption</Shot>` shows `public/images/screenshots/chop-engine.webp`. Replace that file and both the walkthrough and the home page update.
+- **Links between pages** are relative (`../chopping/`), so they work both locally and under `/chopwell/`.
+
+The first page says which beta the walkthrough was checked against; update that line when you go through it again. When the app renames Omaha CW7 and Whole Grains, delete the note in `guide/instruments.mdx`.
 
 ## Publish
 
