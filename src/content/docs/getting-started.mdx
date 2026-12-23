@@ -1,56 +1,46 @@
 ---
-title: Your first beat
-description: Make a beat in Chopwell from a loop, some chops, and a drum pattern.
+title: Start here
+description: How Chopwell works, and the path from an empty beat to a finished file.
 editUrl: false
 lastUpdated: false
 sidebar:
   order: 0
+  label: How Chopwell works
 ---
 import { site } from '../../site';
 import Shot from '../../components/Shot.astro';
 
-<a href={site.testflightUrl}>Join the Chopwell beta on TestFlight →</a>
+Chopwell is a beat maker for Mac, iPad, and iPhone. You bring in sounds, cut them up, add drums and notes, and export a song.
 
-This takes you from an empty project to a finished audio file. You need one audio file with a loop on it.
+<a href={site.testflightUrl}>Join the beta on TestFlight →</a>
+
+<Shot file="guide/song" alt="A Chopwell beat: a chopped drum break, keys, vocal stabs, a CW808 drum track, and a bass track on the timeline.">The beat this guide builds: a chopped break, keys, vocal stabs, drums, and bass.</Shot>
+
+## The screen
+
+| Where | What's there |
+|---|---|
+| **Top** | Play, stop, record, loop, grid, tempo, import, export, projects, settings |
+| **Left** | One header per track: mute, solo, volume, effects |
+| **Middle** | The timeline. Time runs left to right. |
+| **Under the timeline** | **Samples**: your sound folders, instruments, and quick record |
+| **Bottom** | Editing tools, undo, and redo |
+
+Each button has its own line in [Every button](../more/buttons/).
+
+## Make a beat
+
+Go in order the first time. Each step builds on the one before.
+
+1. [Start a beat](../guide/start/)
+2. [Add your sounds](../guide/samples/)
+3. [Loop and chop](../guide/chopping/)
+4. [Add drums](../guide/drums/)
+5. [Add bass and keys](../guide/instruments/)
+6. [Arrange the song](../guide/arrange/)
+7. [Mix it](../guide/mixing/)
+8. [Export it](../guide/export/)
 
 :::note
-Chopwell is in beta, so buttons may move. This walkthrough was checked against the December 2026 beta.
+Chopwell is in beta, so buttons may move. This was checked against the December 2026 beta. The pictures are from an iPad. The Mac looks much the same, and the iPhone is tighter.
 :::
-
-## 1. Start a beat
-
-On the **Projects** screen, tap **New Beat**. It's named with today's date, and you can rename it later in **Settings → Project**.
-
-## 2. Bring in a loop
-
-Press the **Import** button (the arrow pointing into a box) in the top bar and pick your file. On Mac you can also drop the file onto the window. Each file gets its own track.
-
-## 3. Set the tempo
-
-Type your tempo into the **BPM** box in the top bar. Loops longer than a second and up to 30 seconds stretch to follow it and keep their pitch.
-
-If the loop drifts, open **Settings → Clip** and correct its **Original BPM**.
-
-## 4. Loop it and press play
-
-Turn on the **Loop** button in the top bar, then drag the ends of the loop bracket above the timeline around the part you want. Press **Play**, or the space bar on Mac.
-
-<Shot file="arrangement-earth" alt="A Chopwell arrangement with audio tracks, a drum machine, and a synth, with the loop bracket over bars 3 and 4.">A beat further along: loops, chops, drums, and keys, with the loop bracket over two bars.</Shot>
-
-## 5. Chop it
-
-Choose **Grid Split** (the curly braces) in the bottom bar and tap the loop where you want cuts. Switch back to **Select**, then drag the pieces around (on Mac, by their title bars). Anything you move onto replaces what was there, and **Undo** brings it back.
-
-## 6. Add drums
-
-In the **Samples** strip, open the **MIDI** menu and choose **CW808**. A step grid opens. Tap squares to put hits on them.
-
-## 7. Export it
-
-Press the **Export** button (the paper plane) and choose **Full Arrangement**. You get a WAV file.
-
-## Next
-
-- [Find your way around](../guide/screen/)
-- [Samples and loops](../guide/samples/)
-- [Chopping and arranging](../guide/chopping/)

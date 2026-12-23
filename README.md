@@ -30,23 +30,22 @@ The demo generates its own kick, snare, and hi-hat sounds with Web Audio after a
 
 ## Updating the walkthrough
 
-Each topic is one file of plain text:
+The guide runs in the order you'd make a beat. Each page is one file of plain text in `src/content/docs/`:
 
 | File | Page |
 |---|---|
-| `src/content/docs/getting-started.mdx` | Your first beat |
-| `src/content/docs/guide/screen.mdx` | Find your way around |
-| `guide/samples.mdx`, `guide/chopping.mdx` | Samples; chopping and arranging |
-| `guide/drums.mdx`, `guide/instruments.mdx` | Drums; instruments and MIDI |
-| `guide/mixing.mdx`, `guide/recording.mdx` | Effects and mixing; recording |
-| `guide/export.mdx`, `guide/shortcuts.mdx` | Export, albums and sync; Mac shortcuts |
+| `getting-started.mdx` | Start here |
+| `guide/start.mdx`, `guide/samples.mdx`, `guide/chopping.mdx`, `guide/drums.mdx` | Steps 1 to 4 |
+| `guide/instruments.mdx`, `guide/arrange.mdx`, `guide/mixing.mdx`, `guide/export.mdx` | Steps 5 to 8 |
+| `more/recording.mdx`, `more/sync.mdx` | Recording; sync and sharing |
+| `more/buttons.mdx`, `more/shortcuts.mdx` | Every button; Mac shortcuts |
 
 - **Change a page:** edit its file. Use the button names exactly as the app shows them.
-- **Add a page:** add an `.mdx` file in `guide/` with a `title`, a `description` and `sidebar.order`. It appears in the menu by itself.
-- **Pictures:** `<Shot file="chop-engine" alt="…">Caption</Shot>` shows `public/images/screenshots/chop-engine.webp`. Replace that file and both the walkthrough and the home page update.
+- **Add a page:** add an `.mdx` file in `guide/` or `more/` with a `title`, a `description`, and `sidebar.order`. It appears in the menu by itself.
+- **Pictures:** `<Shot file="guide/drums" alt="…">Caption</Shot>` shows `public/images/guide/drums.webp`. Without a folder, `file` means `public/images/screenshots/`, which the home page also uses. Add `size="small"`, `"medium"` or `"phone"` for tall pictures.
 - **Links between pages** are relative (`../chopping/`), so they work both locally and under `/chopwell/`.
 
-The first page says which beta the walkthrough was checked against; update that line when you go through it again. When the app renames Omaha CW7 and Whole Grains, delete the note in `guide/instruments.mdx`.
+The first page says which beta the guide was checked against; update that line when you go through it again. When the app renames Omaha CW7 and Whole Grains, delete the note in `guide/instruments.mdx` and retake `public/images/guide/instruments.webp`.
 
 ## Publish
 

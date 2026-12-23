@@ -1,52 +1,52 @@
 ---
-title: Chopping and arranging
-description: Cut, move, repeat, and reshape clips.
+title: Loop and chop
+description: Loop a section, cut it up, and move the pieces.
 editUrl: false
 lastUpdated: false
 sidebar:
   order: 3
+  label: 3. Loop and chop
 ---
+import Shot from '../../../components/Shot.astro';
 
-## Tools
+## Loop a piece
 
-Pick one in the bottom bar.
+Turn on **Loop** (the two arrows), then drag the ends of the bracket above the timeline. **Loop Range** above the track names lets you type exact beats. Press **Play**, or the space bar.
 
-| Tool | What it does |
+## Cut it up
+
+<Shot file="guide/chops" alt="A drum break with its second half cut into sixteen one-beat pieces.">The second half of this break is cut into one-beat chops and reshuffled.</Shot>
+
+1. Set the grid size next to the **grid** button, for example **1 beat**.
+2. Pick **Grid Split** (curly braces) in the bottom bar.
+3. Tap the loop where you want cuts.
+4. Switch back to **Select** and drag the pieces around. On Mac, drag by the title bar.
+
+What you drop a piece on gets replaced. **Undo** brings it back.
+
+<Shot file="guide/tools" alt="The editing tools in the bottom bar.">Add track, edit length, Select, Draw, Group Move, Free Cut, Grid Split, Delete Interval, Box Select, Slip, Duplicate, Erase, Automation.</Shot>
+
+## Or let it chop itself
+
+Press and hold a clip (right-click on Mac) and pick **Auto Chop**. It cuts at every clear hit, and one **Undo** puts it back.
+
+<Shot file="guide/clip-menu" alt="The clip menu with Hit on Grid, Retrigger, Loop, Fit Source, Reverse, Auto Chop, Warp, pitch, and Duplicate." size="small">The clip menu. Scroll it for more.</Shot>
+
+| In the clip menu | What it does |
 |---|---|
-| **Select** | Move clips and trim their edges. |
-| **Group Move** (iPhone and iPad) | Draw a box, then drag everything inside it. |
-| **Free Cut** (scissors) | Cuts exactly where you tap. |
-| **Grid Split** | Cuts at the nearest grid line. |
-| **Delete Interval** | Removes one interval's worth of audio and leaves a gap. |
-| **Box Select** | Select several clips at once. |
-| **Slip Audio** | Slides the audio inside a clip without moving its edges. |
-| **Duplicate** | Copies what's selected to just after itself. |
-| **Erase** | Tap a clip to remove it. |
-
-With a cutting tool, hold briefly and drag to move a clip without changing tools.
+| **Hit on Grid** | Puts a copy of the clip one grid step later |
+| **Retrigger** | Starts a chop from the top of its sound again |
+| **Loop** | Whether stretching the clip repeats its audio |
+| **Fit Source** | Says the sound is 1, 2, 4, or 8 bars long |
+| **Reverse Sample** | Plays it backwards |
+| **Auto Chop** | Cuts at every clear hit |
+| **Warp** | Follows the tempo, **Smooth** or **Beats** |
+| **-12** to **+12** | Changes pitch in semitones |
+| **Duplicate**, **Dup. Selection** | Copies the clip, or repeats the section |
+| **Slip Audio** | Slides the sound inside the clip |
+| **Quick Fades** | Stops clicks, or sets a fade in and out |
+| **Volume** | This clip only |
 
 ## Repeat a section
 
-With **Select**, double-tap a clip (double-click on Mac). The section under your finger repeats forward, using the interval set in the bottom bar.
-
-## Clip settings
-
-Press and hold a clip on iPhone or iPad, or right-click it on Mac. From there you can:
-
-- **Auto Chop** it at every clear hit
-- **Reverse** it
-- transpose it
-- set its volume and fades
-
-## Loop part of the song
-
-Drag the loop bracket above the timeline, or drag either end. **Loop Range** above the track names lets you type exact beats, or loop the selected clip or everything.
-
-## Build out the arrangement
-
-- The repeat button at the bottom of a track header copies that track's pattern forward.
-- Right-click or press and hold the loop bracket to **Repeat Arrangement**, **Repeat Selected Tracks**, or **Duplicate Range Once**.
-
-## Don't lose your place
-
-**Undo** takes back clip edits, up to 100 of them, while the beat is open. **Lock** stops clips from being moved or cut by accident. On Mac, see the [keyboard shortcuts](../shortcuts/).
+With **Select**, double-tap a clip (double-click on Mac). The section under your finger repeats forward, using the edit length in the bottom bar.

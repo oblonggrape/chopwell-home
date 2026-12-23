@@ -15,8 +15,12 @@ export default defineConfig({
       Footer: './src/components/Footer.astro',
       PageTitle: './src/components/PageTitle.astro',
     },
-    // A new .mdx file in src/content/docs/guide/ shows up here by itself, placed by its sidebar.order.
-    sidebar: [{ label: 'Walkthrough', items: ['getting-started', { autogenerate: { directory: 'guide' } }] }],
+    // A new .mdx file in guide/ or more/ shows up here by itself, placed by its sidebar.order.
+    sidebar: [
+      { label: 'Start here', items: ['getting-started'] },
+      { label: 'Make a beat', items: [{ autogenerate: { directory: 'guide' } }] },
+      { label: 'More', items: [{ autogenerate: { directory: 'more' } }] },
+    ],
     pagefind: false,
     head: [
       { tag: 'meta', attrs: { name: 'theme-color', content: '#1976D2' } },

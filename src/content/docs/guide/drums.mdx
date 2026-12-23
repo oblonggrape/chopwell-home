@@ -1,16 +1,19 @@
 ---
-title: Drums and Chop Engine
-description: Make drum patterns on the step grid and play samples on pads.
+title: Add drums
+description: Drum machines, the step grid, and Chop Engine.
 editUrl: false
 lastUpdated: false
 sidebar:
   order: 4
+  label: 4. Add drums
 ---
 import Shot from '../../../components/Shot.astro';
 
 ## Add a drum machine
 
-Open the **MIDI** menu in the **Samples** strip.
+Tap **MIDI** in the Samples strip and pick a machine.
+
+<Shot file="guide/instruments" alt="The MIDI menu listing CW808, CW606, CW909, CWFM, Chop Engine, the synths, and an external track." size="small">Drum machines on top, instruments below.</Shot>
 
 | Machine | What it is |
 |---|---|
@@ -20,25 +23,28 @@ Open the **MIDI** menu in the **Samples** strip.
 | **CWFM** | FM percussion |
 | **Chop Engine** | Sixteen pads for your own samples |
 
-## The step grid
+## Tap in a pattern
 
-- Tap a square to add or remove a hit.
-- For velocity, accent, chance, and ratchets, press and hold a lit square on iPhone or iPad, or right-click it on Mac.
-- The arrows above the grid move between groups of sixteen steps.
-- **Piano View** shows the same pattern with free timing.
+<Shot file="guide/drums" alt="The CW808 step grid with kick, snare, and hi-hat steps lit.">One row per drum, one square per step.</Shot>
 
-<Shot file="iphone-drums" alt="The CW808 step grid open below the arrangement on iPhone, with kick level, tune, and tone knobs." phone>CW808 on iPhone.</Shot>
+Tap a square to add or remove a hit. The arrows next to **1–16** reach later steps. To open the grid again later, tap the piano-keys button on the drum track.
 
-## Shape the kit
+## Shape single hits
 
-Open **Sounds** for each drum's knobs. You can also swap a drum for your own sample. Drag a knob up or down, tap its number to type a value, or double-tap to reset it.
+Press and hold a lit square (right-click on Mac).
 
-The **…** menu saves and loads kits.
+<Shot file="guide/step" alt="Step settings for a snare: velocity, accent, chance, and ratchet." size="medium">Velocity, accent, chance, and ratchet for one step.</Shot>
+
+**Chance** makes a hit play only some of the time. The menu that says **Off** is ratchet, which fires the step more than once.
+
+## Change the sound
+
+**Sounds** opens each drum's knobs. Drag a knob up or down, tap its number to type a value, or double-tap to reset it. You can also swap a drum for your own sample. The **…** menu saves and loads kits.
 
 ## Chop Engine
 
-Chop Engine puts samples on sixteen pads. To spread one sample across them, use **Chop Across Pads** and choose how to slice it. For a single pad, choose a file or browse your samples.
-
-Each pad has its own level, tuning, decay, pan, start, end, reverse, and choke group. Pads in the same choke group cut each other off.
+Chop Engine puts samples on sixteen pads. Use **Chop Across Pads** to spread one sample across them, or give each pad its own file.
 
 <Shot file="chop-engine" alt="Chop Engine with a step grid for four pads above the sample's waveform and pad knobs.">A break chopped across four pads.</Shot>
+
+Each pad has level, tune, decay, pan, start, end, reverse, and a choke group. Pads in the same choke group cut each other off.

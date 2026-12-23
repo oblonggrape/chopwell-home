@@ -1,16 +1,17 @@
 ---
-title: Instruments and MIDI
-description: Play the built-in synths, write notes, and connect your gear.
+title: Add bass and keys
+description: Synths, writing notes, playing live, and MIDI.
 editUrl: false
 lastUpdated: false
 sidebar:
   order: 5
+  label: 5. Add bass and keys
 ---
 import Shot from '../../../components/Shot.astro';
 
 ## Add an instrument
 
-Open the **MIDI** menu in the **Samples** strip.
+Tap **MIDI** in the Samples strip and pick one.
 
 | Instrument | What it is |
 |---|---|
@@ -25,28 +26,23 @@ The current beta still lists Omaha OG7 as **Omaha CW7**, and OG Grains as **Whol
 
 ## Write notes
 
-Open a track's piano roll with its piano-keys button, or double-tap a pattern. With **Select**, tap to draw a note, drag to move it, and drag its right edge to resize it.
+<Shot file="guide/notes" alt="A bass line drawn in the piano roll on Earth-16.">A bass line on Earth-16.</Shot>
 
-Choose the grid, note length, and phrase length along the top of the editor. A short phrase repeats to fill a longer clip.
+Open the editor with the track's piano-keys button. With **Select**, tap to draw a note, drag to move it, and drag its right edge to resize it. A short phrase repeats to fill a longer clip.
 
-<Shot file="piano-roll" alt="A chord pattern in the piano roll under the arrangement.">A chord pattern on Omaha OG7.</Shot>
+## Or play them
 
-## Play it live
+**Play** opens a keyboard with its own record button. **Sound** opens the synth's presets and knobs.
 
-**Play** in the editor opens a keyboard or pads with its own record button. A MIDI controller works too: turn on **MIDI In** and choose it.
+<div class="guide-pair">
+<Shot file="guide/play" alt="The Earth-16 keyboard with play, record, octave, and hold controls.">**Play**</Shot>
+<Shot file="guide/sound" alt="The Earth-16 sound panel with oscillator knobs.">**Sound**</Shot>
+</div>
 
-## Change the sound
+## Good to know
 
-**Sound** in the editor opens the synth's presets and controls.
-
-## MIDI effects
-
-**MIDI FX** has arpeggiator, probability, echo, and chord. Your written notes stay as they are.
-
-## Import a MIDI file
-
-Use **Import** and pick a `.mid` file. Choose which layers to bring in and an instrument for each.
-
-## External gear
-
-External instruments don't end up in a WAV export. Record their sound onto an audio track first.
+- To swap a track's instrument, tap **…** on the track.
+- **MIDI In** lets a hardware controller play the track.
+- **MIDI FX** adds arpeggiator, probability, echo, and chord. Your written notes stay as they are.
+- **Import** also takes `.mid` files.
+- External instruments don't end up in an export. Record their sound onto an audio track first.

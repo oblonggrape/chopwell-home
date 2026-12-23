@@ -1,12 +1,12 @@
 ---
-// A picture of the app. They're shared with the home page, so replacing a file
-// in public/images/screenshots/ updates both.
+// A picture of the app. `file` is a name in public/images/screenshots/ (shared with
+// the home page), or "guide/name" for one of the walkthrough's own pictures.
 import { withBase } from '../site';
-interface Props { file: string; alt: string; phone?: boolean }
-const { file, alt, phone = false } = Astro.props;
-const src = withBase(`images/screenshots/${file}.webp`);
+interface Props { file: string; alt: string; size?: 'phone' | 'small' | 'medium' }
+const { file, alt, size } = Astro.props;
+const src = withBase(`images/${file.includes('/') ? file : `screenshots/${file}`}.webp`);
 ---
-<figure class:list={['guide-shot', { 'guide-shot-phone': phone }]}>
+<figure class:list={['guide-shot', size && `guide-shot-${size}`]}>
   <a href={src} target="_blank" rel="noopener noreferrer"><img src={src} alt={alt} loading="lazy" decoding="async" /></a>
   <figcaption><slot /></figcaption>
 </figure>

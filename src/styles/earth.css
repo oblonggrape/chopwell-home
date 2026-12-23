@@ -270,6 +270,12 @@ body:has(.landing) .sl-markdown-content { all:unset; display:block; }
 .sl-markdown-content .guide-shot img { display:block; width:100%; height:auto; }
 .sl-markdown-content .guide-shot figcaption { margin:0; padding:10px 5px 3px; color:var(--ink); font-size:13px; line-height:1.5; }
 .sl-markdown-content .guide-shot-phone { max-width:300px; margin-inline:auto; }
+.sl-markdown-content .guide-shot-small { max-width:340px; margin-inline:auto; }
+.sl-markdown-content .guide-shot-medium { max-width:460px; margin-inline:auto; }
+.sl-markdown-content .guide-pair { display:flex; flex-wrap:wrap; gap:1rem; align-items:flex-start; justify-content:center; }
+.sl-markdown-content .guide-pair .guide-shot { flex:1 1 240px; max-width:340px; margin-block:0.5rem; }
+.sl-markdown-content .guide-pair p { margin:0; }
+@media(max-width:600px){ .sl-markdown-content .guide-shot-small { max-width:250px; } }
 .sl-markdown-content .starlight-aside { border-color:var(--green); background:#e7e8da; }
 .sl-markdown-content .starlight-aside__title { color:var(--sl-color-text-accent); }
 .sl-markdown-content .starlight-aside__content a { color:var(--sl-color-text-accent); }

@@ -1,39 +1,46 @@
 ---
-title: Samples and loops
-description: Get audio into Chopwell and make it play in time.
+title: Add your sounds
+description: Import audio, browse sample folders, and get loops in time.
 editUrl: false
 lastUpdated: false
 sidebar:
   order: 2
+  label: 2. Add your sounds
 ---
+import Shot from '../../../components/Shot.astro';
 
-## Get audio in
+## Import a file
 
-- **Import** in the top bar (Command-I on Mac). Each file becomes a new track.
-- On Mac, drop files onto the window.
-- **Insert** on a track, then add audio after what's there or replace it.
-- From the **Samples** strip: add a folder, use the arrows to hear each file, then press the check mark to put it on a new track. You can also drag a file onto a track.
+Tap **Import** (the arrow pointing into a box) in the top bar, or drop files onto the window on Mac. Each file gets its own track. Chopwell copies it into the beat, so your original isn't touched.
 
-Chopwell copies what you import into the project. Your original files aren't changed.
+## Or use Samples
 
-## Loops and one-shots
+<Shot file="guide/samples" alt="The Samples strip with a Folder button, the MIDI instrument menu, and the REC button.">The Samples strip sits under the timeline.</Shot>
 
-**Settings → Audio → Audio Import → Sample type** decides how new files behave.
+1. Tap **Folder** and add a folder of sounds.
+2. Use the arrows to hear each file.
+3. Press the check mark to put it on a new track.
+
+With a file highlighted, the **pencil** tool in the bottom bar draws it straight onto a track. Draw longer than the file and it repeats.
+
+The **music note** at the top right opens a bigger view of the same folders, for listening before you import.
+
+## Get loops in time
+
+**Settings → Audio → Sample type** decides how new files behave.
 
 | Type | Use it for |
 |---|---|
-| **Automatic** | Most things. Sounds of a second or less, and recordings over 30 seconds, keep their own speed. Others follow the project tempo. |
-| **One-shot drums** | Single hits that should never stretch. |
-| **Tempo-matched loops** | Loops that should follow the project tempo. |
+| **Automatic** | Most things. Sounds of a second or less, and recordings over 30 seconds, keep their own speed. Others follow the tempo. |
+| **One-shot drums** | Single hits that should never stretch |
+| **Tempo-matched loops** | Loops that should follow the tempo |
 
-## Get a loop in time
-
-Chopwell guesses a loop's tempo from its length. It doesn't listen for the beat, so a loop with a pickup or silence at either end may need help. In **Settings → Clip**:
+Chopwell guesses a loop's tempo from its length, so one with silence at either end may drift. Fix it in **Settings → Clip**:
 
 - **Original BPM**: type the loop's real tempo.
-- **Fit Source to Bars**: tell Chopwell how many bars it is.
-- **Warp**: turns tempo stretching on or off. **Beats** suits drums, and **Smooth** suits most other things.
+- **Fit Source to Bars**: say how many bars it is.
+- **Warp**: stretching on or off. **Beats** suits drums, and **Smooth** suits most other things.
 
-## Draw a sample into place
+## Or record it
 
-Highlight a file in **Samples**, pick the **Draw Sample** pencil in the bottom bar, then drag on a track. Where you drag sets where it starts and how long it is. Draw longer than the file and it repeats.
+See [Recording](../../more/recording/).
