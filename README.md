@@ -43,6 +43,7 @@ The guide runs in the order you'd make a beat. Each page is one file of plain te
 - **Change a page:** edit its file. Use the button names exactly as the app shows them.
 - **Add a page:** add an `.mdx` file in `guide/` or `more/` with a `title`, a `description`, and `sidebar.order`. It appears in the menu by itself.
 - **Pictures:** `<Shot file="guide/drums" alt="…">Caption</Shot>` shows `public/images/guide/drums.webp`. Without a folder, `file` means `public/images/screenshots/`, which the home page also uses. Add `size="small"`, `"medium"` or `"phone"` for tall pictures.
+- **The numbered button map** on the first page is `src/components/ButtonMap.astro`. Its lists draw both the numbers and the text under the picture, so adding a line renumbers everything. Its screenshot is `public/images/guide/screen.webp`.
 - **Links between pages** are relative (`../chopping/`), so they work both locally and under `/chopwell/`.
 
 The first page says which beta the guide was checked against; update that line when you go through it again. When the app renames Omaha CW7 and Whole Grains, delete the note in `guide/instruments.mdx` and retake `public/images/guide/instruments.webp`.

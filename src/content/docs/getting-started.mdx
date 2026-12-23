@@ -8,25 +8,17 @@ sidebar:
   label: How Chopwell works
 ---
 import { site } from '../../site';
-import Shot from '../../components/Shot.astro';
+import ButtonMap from '../../components/ButtonMap.astro';
 
 Chopwell is a beat maker for Mac, iPad, and iPhone. You bring in sounds, cut them up, add drums and notes, and export a song.
 
 <a href={site.testflightUrl}>Join the beta on TestFlight →</a>
 
-<Shot file="guide/song" alt="A Chopwell beat: a chopped drum break, keys, vocal stabs, a CW808 drum track, and a bass track on the timeline.">The beat this guide builds: a chopped break, keys, vocal stabs, drums, and bass.</Shot>
+## The whole screen
 
-## The screen
+Every button has a number. Find it in the list underneath, or see [what each one does](../more/buttons/). On a phone, swipe the picture sideways.
 
-| Where | What's there |
-|---|---|
-| **Top** | Play, stop, record, loop, grid, tempo, import, export, projects, settings |
-| **Left** | One header per track: mute, solo, volume, effects |
-| **Middle** | The timeline. Time runs left to right. |
-| **Under the timeline** | **Samples**: your sound folders, instruments, and quick record |
-| **Bottom** | Editing tools, undo, and redo |
-
-Each button has its own line in [Every button](../more/buttons/).
+<ButtonMap />
 
 ## Make a beat
 

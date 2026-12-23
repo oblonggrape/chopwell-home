@@ -1,0 +1,151 @@
+---
+// The numbered map of every button. The numbers and the list under the pictures
+// both come from the lists below, so they always match.
+//
+// To change it: edit a name, or add a line. Each button is [name, x, y, bx, by]:
+// x, y is where the button is in the screenshot (public/images/guide/screen.webp,
+// measured on a 1316 x 849 grid from just under the clock), and bx, by is where
+// its number goes on the map. Retake the screenshot only if buttons move.
+import { withBase } from '../site';
+
+const shot = withBase('images/guide/screen.webp');
+const SHOT = { w: 1316, h: 849 };
+
+// ---- Picture 1: the whole screen ----
+// The middle of the timeline (two bars) is trimmed out so the buttons are bigger.
+const CUT_FROM = 810, CUT_TO = 1089, PAD_X = 20, PAD_Y = 66;
+const X = (x: number) => PAD_X + (x <= CUT_FROM ? x : x - (CUT_TO - CUT_FROM));
+const Y = (y: number) => PAD_Y + y;
+const map = { w: PAD_X * 2 + SHOT.w - (CUT_TO - CUT_FROM), h: PAD_Y * 2 + SHOT.h };
+
+type Mark = { name: string; x: number; y: number; bx: number; by: number; line: boolean };
+const above = (name: string, x: number): Mark => ({ name, x: X(x), y: Y(12), bx: X(x), by: 30, line: true });
+const below = (name: string, x: number): Mark => ({ name, x: X(x), y: Y(845), bx: X(x), by: PAD_Y + SHOT.h + 34, line: true });
+
+const topBar = [
+  above('Stop', 28), above('Play / pause', 70), above('Record', 111), above('Position (bar.beat)', 193),
+  above('Loop on / off', 296), above('Grid snapping', 342), above('Grid size', 397), above('Tempo (BPM)', 500),
+  above('Wi-Fi Sync', 568), above('Import', 633), above('Export', 683), above('Projects', 733),
+  above('Settings', 780), above('Library', 1287),
+];
+const timeline: Mark[] = [
+  { name: 'Loop bracket', x: X(464), y: Y(75), bx: X(508), by: Y(75), line: true },
+  { name: 'Ruler (tap to jump)', x: X(590), y: Y(112), bx: X(590), by: Y(75), line: true },
+];
+const bottomBar = [
+  below('Add track', 26), below('Edit length', 85), below('Select', 152), below('Draw sample', 198),
+  below('Group Move', 248), below('Free Cut', 302), below('Grid Split', 355), below('Delete Interval', 408),
+  below('Box Select', 462), below('Slip Audio', 512), below('Duplicate', 555), below('Erase', 598),
+  below('Automation', 643), below('Lock', 1112), below('Redo', 1160), below('Undo', 1198),
+  below('Zoom out', 1245), below('Zoom in', 1289),
+];
+
+// ---- Picture 2: close-ups. x, y are on the screenshot; bx, by on this picture. ----
+const close = { w: 1183, h: 660 };
+type Panel = { x: number; y: number; cx: number; cy: number; w: number; h: number; zoom: number };
+const trackPanel: Panel = { x: 20, y: 52, cx: 0, cy: 57, w: 181, h: 190, zoom: 3 };
+const instrumentPanel: Panel = { x: 603, y: 52, cx: 0, cy: 489, w: 181, h: 103, zoom: 3 };
+const samplesLeft: Panel = { x: 603, y: 480, cx: 0, cy: 700, w: 234, h: 99, zoom: 1.6 };
+const samplesRight: Panel = { x: 983, y: 480, cx: 1204, cy: 700, w: 112, h: 99, zoom: 1.6 };
+const panels = [trackPanel, instrumentPanel, samplesLeft, samplesRight];
+const at = (p: Panel) => (name: string, bx: number, by: number): Mark => ({ name, x: 0, y: 0, bx, by, line: false });
+const t = at(trackPanel), i = at(instrumentPanel), s = at(samplesLeft);
+
+const audioTrack = [
+  t('Loop Range', 112, 106), t('Shorter rows', 284, 178), t('Taller rows', 356, 178), t('Row height options', 422, 178),
+  t('Hide track controls', 503, 178), t('Track name and color', 110, 303), t('Insert', 449, 303), t('Mute', 98, 414),
+  t('Solo', 194, 414), t('Waveform size', 287, 414), t('Volume', 425, 414), t('Duplicate track', 92, 525),
+  t('Effects (FX)', 194, 525), t('Row resize grip', 356, 527), t('Repeat pattern', 485, 525),
+];
+const instrumentTrack = [i('Track menu', 1002, 106), i('MIDI In', 870, 128), i('Open the editor', 1002, 184)];
+const samples = [
+  s('Pin Samples', 777, 500), s('Up a folder', 827, 500), s('Folder', 915, 500), s('Open sample folder', 900, 608),
+  s('Hide Samples', 1074, 500), s('Instruments (MIDI)', 1034, 596), s('REC', 1109, 596),
+];
+
+const groups = [
+  { title: 'Top bar', marks: topBar }, { title: 'Timeline', marks: timeline }, { title: 'Bottom bar', marks: bottomBar },
+  { title: 'A · Audio track', marks: audioTrack }, { title: 'B · Instrument track', marks: instrumentTrack },
+  { title: 'C · Samples', marks: samples },
+];
+let count = 1;
+const numbered = groups.map(g => { const start = count; count += g.marks.length; return { ...g, start }; });
+const onMap = numbered.slice(0, 3), onClose = numbered.slice(3);
+
+// Outlines on the big picture showing what the close-ups are.
+const boxes = [
+  { letter: 'A', x: X(2), y: Y(60), w: 177, h: 186, tx: X(179), ty: Y(246) },
+  { letter: 'B', x: X(2), y: Y(484), w: 177, h: 106, tx: X(179), ty: Y(590) },
+  { letter: 'C', x: X(4), y: Y(726), w: 228, h: 70, tx: X(252), ty: Y(761) },
+  { letter: '', x: X(1190), y: Y(704), w: 124, h: 56, tx: 0, ty: 0 },
+];
+---
+<div class="button-map not-content">
+  <figure class="map">
+    <svg viewBox={`0 0 ${map.w} ${map.h}`} role="img" aria-label="The Chopwell screen with every button numbered. The list below names each number.">
+      <rect width={map.w} height={map.h} class="backdrop" />
+      <svg x={PAD_X} y={PAD_Y} width={CUT_FROM} height={SHOT.h} viewBox={`0 0 ${CUT_FROM} ${SHOT.h}`}>
+        <image href={shot} width={SHOT.w} height={SHOT.h} />
+      </svg>
+      <svg x={PAD_X + CUT_FROM} y={PAD_Y} width={SHOT.w - CUT_TO} height={SHOT.h} viewBox={`${CUT_TO} 0 ${SHOT.w - CUT_TO} ${SHOT.h}`}>
+        <image href={shot} width={SHOT.w} height={SHOT.h} />
+      </svg>
+      {boxes.map(b => <rect class="outline" x={b.x} y={b.y} width={b.w} height={b.h} rx="6" />)}
+      {boxes.filter(b => b.letter).map(b => <g class="letter"><circle cx={b.tx} cy={b.ty} r="18" /><text x={b.tx} y={b.ty}>{b.letter}</text></g>)}
+      {onMap.map(g => g.marks.map((m, n) => (
+        <g class="mark">
+          {m.line && <line class="halo" x1={m.bx} y1={m.by} x2={m.x} y2={m.y} />}
+          {m.line && <line x1={m.bx} y1={m.by} x2={m.x} y2={m.y} />}
+          <circle cx={m.bx} cy={m.by} r="17" /><text x={m.bx} y={m.by}>{g.start + n}</text>
+        </g>
+      )))}
+    </svg>
+  </figure>
+  <figure class="map">
+    <svg viewBox={`0 0 ${close.w} ${close.h}`} role="img" aria-label="Close-ups of an audio track, an instrument track, and the Samples strip, with each button numbered.">
+      <rect width={close.w} height={close.h} class="backdrop" />
+      <text class="panel-title" x="20" y="28">A · Audio track</text>
+      <text class="panel-title" x="603" y="28">B · Instrument track</text>
+      <text class="panel-title" x="603" y="448">C · Samples</text>
+      {panels.map(p => (
+        <svg x={p.x} y={p.y} width={p.w * p.zoom} height={p.h * p.zoom} viewBox={`${p.cx} ${p.cy} ${p.w} ${p.h}`}>
+          <image href={shot} width={SHOT.w} height={SHOT.h} />
+        </svg>
+      ))}
+      {onClose.map(g => g.marks.map((m, n) => (
+        <g class="mark"><circle cx={m.bx} cy={m.by} r="22" /><text x={m.bx} y={m.by}>{g.start + n}</text></g>
+      )))}
+    </svg>
+  </figure>
+  <div class="legend">
+    {numbered.map(g => (
+      <section>
+        <p>{g.title}</p>
+        <ol start={g.start}>{g.marks.map(m => <li>{m.name}</li>)}</ol>
+      </section>
+    ))}
+  </div>
+</div>
+
+<style>
+  .button-map { margin:1.75rem 0; }
+  .map { margin:0 0 1rem; padding:8px; border:1px solid var(--ink); border-radius:12px; background:var(--sun); overflow-x:auto; }
+  .map > svg { display:block; width:100%; height:auto; }
+  /* Phones keep the numbers readable and swipe instead. */
+  @media(max-width:600px) { .map > svg { min-width:620px; } }
+  .backdrop { fill:var(--ink); }
+  .outline { fill:none; stroke:#fff; stroke-width:3; stroke-dasharray:9 6; }
+  line { stroke:#fff; stroke-width:2.5; }
+  line.halo { stroke:var(--ink); stroke-width:6; }
+  .mark circle { fill:#fff; stroke:var(--ink); stroke-width:3; }
+  .letter circle { fill:var(--sun); stroke:var(--ink); stroke-width:3; }
+  text { font-family:var(--sl-font), system-ui, sans-serif; font-weight:700; text-anchor:middle; dominant-baseline:central; fill:var(--ink); }
+  .mark text { font-size:19px; }
+  .mark circle[r="22"] + text { font-size:23px; }
+  .letter text { font-size:22px; }
+  .panel-title { fill:#fff; font-size:26px; text-anchor:start; }
+  .legend { columns:3 11rem; column-gap:1.5rem; margin-top:1.25rem; font-size:0.9rem; line-height:1.5; }
+  .legend section { break-inside:avoid-column; margin-bottom:1rem; }
+  .legend p { margin:0 0 0.25rem; font-weight:700; }
+  .legend ol { margin:0; padding-left:2rem; }
+</style>
